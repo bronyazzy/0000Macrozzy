@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro reading desk</title>
+<meta name="claude:search" content="A reading guide and log for a twelve-month, ten-book plan in macro and interest-rate trading. It shows which book to read now and how many pages to read this week, records each session with pages, minutes and notes, brings notes back for recall reviews, and charts progress against the plan. Drawn as a bond coupon sheet with one coupon per book, beside a session blotter. Also a reading tracker, study log or book journal.">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500..800&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* layout: a "now reading" ticket beside a three-step session form; a perforated coupon sheet, one coupon a book, is the signature */
+:root{--paper:#eef0f5;--card:#fbfbfe;--sunk:#e3e6ef;--ink:#161a2e;--ink2:#565d78;--rule:#d2d6e3;--rule2:#b4bacd;--accent:#30379f;--accent-ink:#fff;--wash:#e3e5f7;--good:#17704c;--good-wash:#dbeee5;--warn:#8f5c08;--warn-wash:#f5e9cf;--bad:#ac3226;--bad-wash:#f7dfdb;
+--display:"Bodoni Moda","Bodoni 72",Didot,Georgia,serif;--body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f111a;--card:#171a27;--sunk:#0a0c13;--ink:#e7e9f5;--ink2:#a1a7c0;--rule:#2a2f45;--rule2:#3d4361;--accent:#a6acff;--accent-ink:#10122a;--wash:#23274b;--good:#66d39f;--good-wash:#163527;--warn:#e7b85c;--warn-wash:#3a2e12;--bad:#f39387;--bad-wash:#41211d}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0f111a;--card:#171a27;--sunk:#0a0c13;--ink:#e7e9f5;--ink2:#a1a7c0;--rule:#2a2f45;--rule2:#3d4361;--accent:#a6acff;--accent-ink:#10122a;--wash:#23274b;--good:#66d39f;--good-wash:#163527;--warn:#e7b85c;--warn-wash:#3a2e12;--bad:#f39387;--bad-wash:#41211d}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.15;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num,.tick{font-family:var(--mono);font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* shared parts: buttons, fields, chips, panels */
+.btn{appearance:none;border:1px solid var(--rule2);background:var(--card);color:var(--ink);border-radius:6px;padding:8px 14px;font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;min-height:38px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{border-color:var(--ink2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.1)}
+.btn.sm{padding:5px 10px;min-height:30px;font-size:13px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink2)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--rule2)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.fld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fld>span{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.02em}
+input[type=text],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;border:1px solid var(--rule2);background:var(--card);border-radius:6px;padding:8px 10px;min-height:38px;font-size:15px}
+textarea{resize:vertical;line-height:1.45;display:block}
+input::placeholder,textarea::placeholder{color:var(--ink2);opacity:.7}
+@media (max-width:720px){input[type=text],input[type=search],input[type=number],input[type=date],select,textarea{font-size:16px}}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.chip.good{color:var(--good);background:var(--good-wash)}
+.chip.warn{color:var(--warn);background:var(--warn-wash)}
+.chip.bad{color:var(--bad);background:var(--bad-wash)}
+.chip.neutral{color:var(--ink2);background:var(--sunk)}
+.chip.now{color:var(--accent);background:var(--wash)}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0}
+.muted{color:var(--ink2)}
+.hint{font-size:12.5px;color:var(--ink2);margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin-bottom:12px}
+.sec-h h2{font-size:21px}
+.meter{flex:1;display:block;height:10px;background:var(--sunk);border:1px solid var(--rule2);border-radius:2px;position:relative;overflow:hidden;min-width:60px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.meter.full i{background:var(--good)}
+.cklist{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:9px}
+.cklist label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;cursor:pointer}
+.cklist input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--accent)}
+.note{border-radius:8px;padding:10px 14px;margin:12px 0 0;font-size:14px;background:var(--warn-wash);color:var(--ink);border-left:3px solid var(--warn)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:8px;font-size:14px;font-weight:500;z-index:20;max-width:min(92vw,520px);box-shadow:0 6px 24px rgba(0,0,0,.28)}
+main{max-width:1180px;margin:0 auto;padding:22px 16px 80px}
+.view>h1,.view-h h1{font-size:clamp(26px,3.4vw,34px);font-weight:700}
+.lede{max-width:65ch;color:var(--ink2);margin:8px 0 0}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px 16px;background:var(--card);border-bottom:1px solid var(--rule)}
+@media (min-width:1212px){.top{padding-inline:calc((100% - 1180px)/2)}}
+.brand{font-family:var(--display);font-weight:700;font-size:20px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand i{font-style:normal;color:var(--accent);margin-right:6px}
+.tabs{display:flex;gap:2px;flex:1 1 auto}
+.tabs a{padding:7px 12px;border-radius:6px;color:var(--ink2);text-decoration:none;font-weight:600;font-size:14px}
+.tabs a:hover{color:var(--ink);background:var(--sunk)}
+.tabs a[aria-current=page]{color:var(--accent);background:var(--wash)}
+.sync{font-size:12.5px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sync::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink2)}
+.sync.good::before{background:var(--good)}
+.sync.warn::before{background:var(--warn)}
+@media (max-width:640px){.tabs{order:3;flex-basis:100%}.sync{margin-left:auto}}
+</style>
+<claude-header class="top">
+  <a class="brand" href="#today"><i aria-hidden="true">№</i>Macro reading desk</a>
+  <nav class="tabs" aria-label="Views">
+    <a href="#today" data-view="today" aria-current="page">Today</a>
+    <a href="#plan" data-view="plan">Plan</a>
+    <a href="#log" data-view="log">Log</a>
+    <a href="#progress" data-view="progress">Progress</a>
+  </nav>
+  <span class="sync" id="sync" role="status" aria-live="polite">Connecting…</span>
+</claude-header>
+
+<main>
+
+<style>
+/* today */
+.today{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){
+  .today{grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);grid-template-rows:auto auto auto 1fr auto;grid-template-areas:"head head" "ticket form" "reviews form" "week form" "sheet sheet"}
+  .t-head{grid-area:head}.ticket{grid-area:ticket}.form{grid-area:form}.reviews{grid-area:reviews}.week{grid-area:week;align-self:start}.today>.sheet-wrap{grid-area:sheet}
+}
+.th-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.th-row h1{font-size:clamp(26px,3.4vw,34px);font-weight:700;margin-top:2px}
+.setup{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-top:14px;background:var(--wash);border:1px solid var(--accent);border-radius:10px;padding:14px 16px}
+.setup p{margin:2px 0 0;font-size:14px;max-width:56ch}
+.setup-row{display:flex;gap:8px;align-items:center}
+.setup-row input{width:170px}
+
+.ticket{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:20px 22px}
+.tk-top{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-family:var(--mono);font-size:12.5px;color:var(--ink2);letter-spacing:.05em;text-transform:uppercase}
+.tk-top .tick{margin-left:auto;color:var(--accent);font-weight:600}
+.tk-title{font-size:clamp(28px,4.4vw,44px);margin:10px 0 2px;font-weight:700}
+.tk-by{margin:0 0 16px;color:var(--ink2)}
+.bar{position:relative;height:12px;background:var(--sunk);border:1px solid var(--rule2);border-radius:2px}
+.bar>i{position:absolute;inset:0 auto 0 0;background:var(--accent);border-radius:1px}
+.bar>b{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink)}
+.bar-key{display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin-top:6px}
+.tk-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 12px}
+.tk-nums .lbl{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.tk-nums strong{display:block;font-family:var(--display);font-size:clamp(24px,3.3vw,34px);font-weight:700;line-height:1.15}
+.tk-nums .of{display:block;font-size:13px;color:var(--ink2)}
+@media (max-width:520px){.tk-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tk-note{margin:0;max-width:65ch}
+.tk-how{margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--rule2);font-size:14px;max-width:65ch}
+.tk-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.form{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:18px;align-self:start}
+.form-head{margin-bottom:12px}
+.form-head h2{font-size:22px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:16px}
+.step{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px dashed var(--rule2)}
+.step:first-child{border-top:0;padding-top:0}
+.step-h{display:flex;gap:10px;align-items:flex-start}
+.step-n{font-family:var(--display);font-weight:800;font-size:24px;line-height:1;color:var(--accent);width:20px;flex:none}
+.step-h strong{display:block;font-size:14.5px}
+.step-h div span{display:block;font-size:13px;color:var(--ink2)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.grid3 .fld>span{min-height:2.4em;display:flex;align-items:flex-end;line-height:1.2}
+.timer{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;background:var(--sunk);border-radius:6px;padding:8px 10px}
+.tm-clock{font-family:var(--mono);font-size:18px;font-weight:500;font-variant-numeric:tabular-nums;min-width:5.5ch}
+.exs{border:0;margin:0;padding:0;min-width:0}
+.exs legend{font-size:12px;font-weight:600;color:var(--ink2);padding:0;margin-bottom:6px}
+.exs div{display:flex;flex-wrap:wrap;gap:6px}
+.exs label{position:relative;cursor:pointer}
+.exs input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.exs label span{display:inline-block;border:1px solid var(--rule2);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500}
+.exs input:checked+span{background:var(--wash);border-color:var(--accent);color:var(--accent);font-weight:600}
+.exs input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.err{color:var(--bad);background:var(--bad-wash);border-radius:6px;padding:8px 10px;margin:14px 0 0;font-size:14px}
+.form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+
+.rv{border-top:1px dashed var(--rule2);padding:12px 0}
+.rv:first-of-type{border-top:0;padding-top:0}
+.rv:last-of-type{padding-bottom:0}
+.rv-meta{font-family:var(--mono);font-size:12px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}
+.rv-q{margin:6px 0 8px;font-weight:600;overflow-wrap:anywhere}
+.rv-note{background:var(--sunk);border-left:3px solid var(--accent);padding:8px 10px;border-radius:0 6px 6px 0;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;font-size:14px}
+.rv-act{display:flex;flex-wrap:wrap;gap:8px}
+.rv-more{margin-top:12px}
+
+.wk-row{display:flex;align-items:center;gap:12px}
+.days{display:flex;gap:6px;margin-top:12px}
+.days span{flex:1;text-align:center;font-family:var(--mono);font-size:11.5px;padding:5px 0;border:1px solid var(--rule2);border-radius:4px;color:var(--ink2)}
+.days span.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.days span.is-today{box-shadow:0 0 0 2px var(--paper),0 0 0 3px var(--ink)}
+.wk-stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13.5px;color:var(--ink2)}
+.wk-stats b{color:var(--ink);font-family:var(--mono);font-weight:500}
+
+/* coupon sheet */
+.sheet-wrap{container-type:inline-size}
+.sheet-cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;margin-bottom:12px}
+.sheet-cap h2{font-size:21px}
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1.5px solid var(--ink);background:var(--card);box-shadow:0 0 0 3px var(--paper),0 0 0 4px var(--ink);margin:4px;overflow:hidden}
+@container (min-width:720px){.sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.cpn{appearance:none;border:0;border-right:1px dashed var(--rule2);border-bottom:1px dashed var(--rule2);margin:0 -1px -1px 0;background:transparent;text-align:left;padding:12px 12px 13px;display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative;min-width:0;min-height:142px;color:inherit;font:inherit}
+.cpn:hover{background:var(--sunk)}
+.cpn:focus-visible{outline-offset:-3px}
+.cpn-top{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--ink2);text-transform:uppercase}
+.cpn-tk{font-family:var(--display);font-weight:800;font-size:27px;letter-spacing:.03em;line-height:1.15}
+.cpn-title{font-size:12.5px;color:var(--ink2);line-height:1.3;margin-bottom:8px}
+.cpn-bar{display:block;margin-top:auto;height:5px;background:var(--sunk);border-radius:1px;position:relative;overflow:hidden}
+.cpn:hover .cpn-bar{background:var(--rule)}
+.cpn-bar i{position:absolute;inset:0 auto 0 0;background:var(--accent)}
+.cpn-pg{font-family:var(--mono);font-size:11.5px;color:var(--ink2)}
+.cpn.is-now{background:var(--wash)}
+.cpn.is-now .cpn-tk{color:var(--accent)}
+.cpn.is-now .cpn-bar{background:var(--card)}
+.cpn.is-done .cpn-tk,.cpn.is-done .cpn-title{opacity:.55}
+.cpn.is-done .cpn-title{margin-bottom:6px}
+.stamp{align-self:flex-start;transform:rotate(-5deg);transform-origin:left center;border:2px solid var(--accent);color:var(--accent);font-family:var(--mono);font-weight:600;font-size:10.5px;letter-spacing:.08em;padding:3px 6px 2px;border-radius:3px;text-transform:uppercase;white-space:nowrap;margin:0 0 10px}
+</style>
+<section id="v-today" class="view">
+  <div class="today">
+    <header class="t-head" id="t-head"><div class="th-row"><div><p class="eyebrow">Today</p><h1>Ten books, twelve months</h1></div></div></header>
+    <article class="ticket" id="ticket" aria-label="Now reading"><div class="tk-top"><span>Now reading</span></div><p class="muted">Opening your plan…</p></article>
+
+    <form class="form" id="form" autocomplete="off" novalidate>
+      <div class="form-head"><h2 id="form-title">Log a session</h2></div>
+      <ol class="steps">
+        <li class="step">
+          <div class="step-h"><span class="step-n" aria-hidden="true">1</span><div><strong>Before you read</strong><span>Write the one question you want these pages to answer.</span></div></div>
+          <label class="fld"><span class="sr">Question before reading</span><textarea id="f-q" rows="2" maxlength="600" placeholder="Why does a forward rate differ from the expected spot rate?"></textarea></label>
+        </li>
+        <li class="step">
+          <div class="step-h"><span class="step-n" aria-hidden="true">2</span><div><strong>Read with a pen</strong><span>Redo each worked example yourself before you turn the page.</span></div></div>
+          <div class="timer"><span class="tm-clock" id="tm-clock">00:00</span><button type="button" class="btn sm" id="tm-btn">Start timer</button><span class="hint" id="tm-hint">Stopping it adds the minutes below.</span></div>
+          <div class="grid2">
+            <label class="fld"><span>Book</span><select id="f-book"></select></label>
+            <label class="fld"><span>Date</span><input id="f-date" type="date"></label>
+          </div>
+          <label class="fld" id="w-title" hidden><span>Title of the reading</span><input id="f-title" type="text" maxlength="120" placeholder="Paper, chapter or post"></label>
+          <div class="grid3">
+            <label class="fld"><span>From page</span><input id="f-from" type="number" inputmode="numeric" min="0" step="1"></label>
+            <label class="fld"><span>Stopped at page</span><input id="f-to" type="number" inputmode="numeric" min="0" step="1"></label>
+            <label class="fld"><span>Minutes</span><input id="f-min" type="number" inputmode="numeric" min="1" max="1440" step="1"></label>
+          </div>
+          <p class="hint" id="f-pagehint"></p>
+          <fieldset class="exs"><legend>Worked examples in these pages</legend><div>
+            <label><input type="radio" name="f-ex" id="f-ex-redid" value="redid"><span>Redid them</span></label>
+            <label><input type="radio" name="f-ex" id="f-ex-skipped" value="skipped"><span>Skipped them</span></label>
+            <label><input type="radio" name="f-ex" id="f-ex-none" value="none"><span>There were none</span></label>
+          </div></fieldset>
+        </li>
+        <li class="step">
+          <div class="step-h"><span class="step-n" aria-hidden="true">3</span><div><strong>After you read</strong><span>Close the book first, then write from memory.</span></div></div>
+          <label class="fld"><span>Three lines from memory</span><textarea id="f-sum" rows="3" maxlength="1500"></textarea></label>
+          <label class="fld"><span>One way a trader would use this</span><textarea id="f-use" rows="2" maxlength="800"></textarea></label>
+          <label class="fld"><span>One thing still unclear</span><textarea id="f-open" rows="2" maxlength="800"></textarea></label>
+          <p class="hint">What you write from memory comes back for review after 1, 7 and 30 days.</p>
+        </li>
+      </ol>
+      <p class="err" id="f-err" role="alert" hidden></p>
+      <div class="form-actions"><button type="submit" class="btn primary" id="f-save">Save session</button><button type="button" class="btn" id="f-cancel" hidden>Cancel edit</button><button type="button" class="btn ghost" id="f-clear">Clear</button></div>
+    </form>
+
+    <section class="reviews panel" id="reviews" aria-label="Reviews due"><div class="sec-h"><h2>Reviews due</h2></div></section>
+    <section class="week panel" id="week" aria-label="This week"><div class="sec-h"><h2>This week</h2></div></section>
+    <section class="sheet-wrap" id="sheet-today" aria-label="Coupon sheet"></section>
+  </div>
+</section>
+
+<style>
+/* plan */
+.plan-head{display:grid;gap:18px;grid-template-columns:minmax(0,1fr);margin-bottom:22px}
+@media (min-width:860px){.plan-head{grid-template-columns:minmax(0,1.3fr) minmax(300px,.7fr);align-items:center}}
+.setbox{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.setbox .fld>span{min-height:2.4em;display:flex;align-items:flex-end;line-height:1.2}
+.setbox .hint{grid-column:1/-1}
+.books{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.bk{background:var(--card);border:1px solid var(--rule);border-radius:10px}
+.bk[open]{border-color:var(--rule2)}
+.bk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:14px 16px;border-radius:10px}
+.bk>summary::-webkit-details-marker{display:none}
+.bk-id{display:flex;flex-direction:column;width:74px}
+.bk-no{font-family:var(--mono);font-size:11px;color:var(--ink2);letter-spacing:.05em;white-space:nowrap}
+.bk-tk{font-family:var(--display);font-weight:800;font-size:23px;line-height:1.15;letter-spacing:.02em}
+.bk-main{min-width:0;display:block}
+.bk-title{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.bk-sub{display:block;font-size:13px;color:var(--ink2)}
+.bk-prog{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:7px}
+.bk-prog .meter{flex:1 1 120px;max-width:260px}
+.bk-prog .num{font-size:12px;color:var(--ink2);white-space:nowrap}
+.bk-side{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.bk-win{font-family:var(--mono);font-size:12px;color:var(--ink2);white-space:nowrap}
+.bk-win::after{content:"";display:inline-block;width:7px;height:7px;border-right:1.5px solid var(--ink2);border-bottom:1.5px solid var(--ink2);transform:rotate(45deg);margin:0 2px 3px 12px}
+.bk[open] .bk-win::after{transform:rotate(-135deg);margin-bottom:-1px}
+@media (max-width:600px){.bk>summary{grid-template-columns:auto minmax(0,1fr)}.bk-side{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}}
+.bk-body{display:grid;gap:8px 28px;grid-template-columns:minmax(0,1fr);padding:16px 16px 18px;border-top:1px dashed var(--rule2)}
+@media (min-width:860px){.bk-body{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}}
+.bk-body h3,.gate-list h3{font-family:var(--body);font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin:0 0 4px}
+.bk-body p{margin:0 0 13px;max-width:65ch}
+.bk-row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin:12px 0 8px}
+.w150{width:150px}
+.gate{border:1.5px solid var(--ink);border-radius:4px;background:var(--card);padding:14px 16px;display:grid;gap:10px 22px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:860px){.gate{grid-template-columns:210px minmax(0,1fr)}}
+.gate-t{font-size:22px;margin:2px 0 8px}
+.gate .cklist{margin:0}
+.gate.pass{border-color:var(--good)}
+.builds{margin-top:26px}
+.builds .lede{margin:0 0 14px}
+@media (min-width:860px){.cklist.two{display:block;columns:2;column-gap:32px}.cklist.two li{break-inside:avoid;margin-bottom:10px}}
+</style>
+<section id="v-plan" class="view" hidden>
+  <div class="plan-head view-h">
+    <div><h1>Ten books in twelve months</h1><p class="lede">One book a month, with two months each for Tuckman and for Ilmanen. Every book passed two tests: the writer did the job, and the contents teach the work.</p></div>
+    <div class="setbox">
+      <label class="fld"><span>Start date</span><input id="s-start" type="date"></label>
+      <label class="fld"><span>Hours a week you plan to read</span><input id="s-hours" type="number" inputmode="numeric" min="1" max="80" step="1"></label>
+      <p class="hint" id="s-sum"></p>
+    </div>
+  </div>
+  <section class="sheet-wrap" id="sheet-plan" aria-label="Coupon sheet"></section>
+  <div id="books" class="books"></div>
+  <section class="builds panel" id="builds" aria-label="Thirteen builds"></section>
+</section>
+
+<style>
+/* log */
+.log-tools{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:flex-end;margin:18px 0 14px}
+.log-tools .fld{width:230px}
+.log-tools .fld.grow{flex:1 1 220px;width:auto}
+.check{display:inline-flex;align-items:center;gap:8px;min-height:38px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+.exports{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+.tablewrap{position:relative;overflow-x:auto;background:var(--card);border:1px solid var(--rule);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule2);white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--rule);vertical-align:top}
+tbody tr:first-child td{border-top:0}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+td.d{font-family:var(--mono);white-space:nowrap;font-size:13px}
+td .tick{font-weight:600;margin-right:8px}
+.blotter{min-width:720px}
+.pbooks{min-width:980px}
+.pbooks td:nth-child(2){min-width:230px}
+tr.notes td{border-top:0;padding-top:0}
+.nt{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 12px;margin:0;font-size:13.5px;max-width:84ch}
+.nt dt{color:var(--ink2);font-weight:600}
+.nt dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.empty{padding:30px 18px;text-align:center;color:var(--ink2)}
+.morerow{padding:12px;text-align:center;border-top:1px solid var(--rule)}
+</style>
+<section id="v-log" class="view" hidden>
+  <div class="view-h"><h1>Session blotter</h1><p class="lede" id="log-sum">Every session you save is listed here, newest first.</p></div>
+  <div class="log-tools">
+    <label class="fld"><span>Book</span><select id="l-book"></select></label>
+    <label class="fld grow"><span>Search your notes</span><input id="l-q" type="search" placeholder="Word or phrase"></label>
+    <label class="check"><input type="checkbox" id="l-notes"><span>With notes only</span></label>
+    <div class="exports"><button type="button" class="btn sm" id="x-csv">Copy as CSV</button><button type="button" class="btn sm" id="x-json">Copy backup</button></div>
+  </div>
+  <div class="tablewrap" id="log-table"></div>
+</section>
+
+<style>
+/* progress */
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0}
+@media (min-width:720px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1040px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.kpi{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;min-width:0}
+.kpi strong{display:block;font-family:var(--display);font-size:27px;font-weight:700;line-height:1.2;margin-top:2px}
+.kpi .sub{display:block;font-size:12.5px;color:var(--ink2)}
+.chart{margin:18px 0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+.chart figcaption{margin-bottom:10px}
+.chart figcaption strong{display:block;font-family:var(--display);font-size:21px;font-weight:600;line-height:1.2}
+.chart figcaption span{display:block;font-size:13px;color:var(--ink2);margin-top:2px}
+svg.ch{display:block;width:100%;height:auto;font-family:var(--mono);font-size:11px}
+.ch .grid{stroke:var(--rule);stroke-width:1}
+.ch .axis{stroke:var(--rule2);stroke-width:1}
+.ch text{fill:var(--ink2)}
+.ch .plan{fill:none;stroke:var(--ink2);stroke-width:1.5;stroke-dasharray:5 4}
+.ch .act{fill:none;stroke:var(--accent);stroke-width:2.25;stroke-linejoin:round}
+.ch .area{fill:var(--accent);opacity:.13}
+.ch .dot{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.ch .now{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 3}
+.ch .lab{fill:var(--ink);font-weight:500}
+.ch .wbar{fill:var(--accent);opacity:.5}
+.ch .wbar.cur{opacity:1}
+.ch .tgt{stroke:var(--ink);stroke-width:1.25;stroke-dasharray:5 4}
+</style>
+<section id="v-progress" class="view" hidden>
+  <div class="view-h"><h1>Progress against the plan</h1></div>
+  <div class="kpis" id="kpis"></div>
+  <figure class="chart"><figcaption><strong id="cc-title">Pages read</strong><span>Solid line: pages you have read. Dashed line: the plan. Gates sit at the ends of months 3, 6, 9 and 12.</span></figcaption><div id="c-cum"></div></figure>
+  <figure class="chart"><figcaption><strong id="cw-title">Hours a week</strong><span>Last twelve weeks, Monday to Sunday. The dashed line is your weekly target.</span></figcaption><div id="c-week"></div></figure>
+  <div class="tablewrap" id="p-books"></div>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- the plan ---------------- */
+var CURRICULUM='https://claude.ai/artifact/4mZkmmhDCLJTqwasc76XuR';
+var OTHER='other';
+var BOOKS=[
+ {id:'wang',tk:'WANG',n:1,m0:1,m1:1,pages:226,title:'Central Banking 101',by:'Joseph Wang',ed:'2021 paperback',
+  writer:'Senior trader on the Fed’s open market desk for five years.',
+  content:'Who creates money; shadow banks; repo, money funds and the Eurodollar market; rate setting, QE and emergency lending.',
+  how:'Short and plain, so read it straight through. After each chapter, redraw the balance sheets from memory before you go on.',
+  pair:'The New York Fed’s Teller Window posts, for what has changed since this edition.',
+  limit:'The edition checked dates from January 2021 and is centred on the Fed.',
+  checks:['Explain who creates money: the Fed, commercial banks and the Treasury.','Draw the T-accounts for a Fed bill purchase and for a hedge fund financing a Treasury in repo.','Explain how the Fed sets the overnight rate, and what QE does to bank reserves.','Explain in five sentences why SOFR moves against the interest rate on reserves at quarter-end.']},
+ {id:'tuckman',tk:'TUCK',n:2,m0:2,m1:3,pages:560,title:'Fixed Income Securities',by:'Tuckman and Serrat',ed:'4th edition, 2022',
+  writer:'Tuckman headed bank research groups for 15 years, then became CFTC chief economist. Serrat worked in strategy and trading at Goldman Sachs, JP Morgan and Capula, and is now at ADIA.',
+  content:'17 chapters: discount factors and forwards; DV01, key-rate risk, regression and PCA hedging; term-structure models; repo, futures, swaps, credit, mortgages, options.',
+  how:'Two months. First half: pricing, forwards, DV01 and hedging. Second half: repo, futures and swaps. Redo every numeric example in a spreadsheet or in Python.',
+  pair:'Antti Ilmanen’s Understanding the Yield Curve papers.',
+  limit:'',
+  checks:['Price a bond from discount factors, and move between spot, forward and par rates.','Compute DV01 and key-rate risk, and build a DV01-neutral 2s10s steepener.','Hedge one position with a regression weight and with a PCA weight, and say how each differs from a DV01 weight.','Explain repo carry, the cheapest-to-deliver in a bond future, and how a swap is priced.']},
+ {id:'darbyshire',tk:'DARB',n:3,m0:4,m1:4,pages:448,title:'Pricing and Trading Interest Rate Derivatives',by:'J H M Darbyshire',ed:'3rd edition, 2022',
+  writer:'Sterling bond and swaps trader at Barclays Capital through the crisis, then at Nordea Markets.',
+  content:'Swaps and cross-currency swaps under SOFR-style rates; curve building; collateral; risk, PCA and trade strategy; Python code throughout.',
+  how:'Type the Python as you go, because the code grows chapter by chapter. By the last page you should have a curve of your own.',
+  pair:'The Treasury Bond Basis, if the month leaves you time.',
+  limit:'',
+  checks:['Build a SOFR curve in Python that reprices its inputs to zero error.','Price a swap off your curve, and bump the curve to get its risk by tenor.','Explain how the choice of collateral changes discounting.','Explain what a cross-currency basis swap exchanges, and what the basis measures.']},
+ {id:'huggins',tk:'HUGG',n:4,m0:5,m1:5,pages:432,title:'Fixed Income Relative Value Analysis',by:'Huggins and Schaller',ed:'2nd edition, 2024',
+  writer:'Huggins has 32 years in US and European rates markets. Schaller comes from the Deutsche Bank relative-value team.',
+  content:'Mean reversion and PCA; bond futures; fitted curves; asset swaps, basis swaps and swap spreads; options.',
+  how:'The statistical tools come first and the instruments second. Rebuild one trade from the book on current data.',
+  pair:'Its option chapters cover the rates options that Natenberg leaves out, so mark them for next month.',
+  limit:'',
+  checks:['Test whether a spread mean-reverts, and estimate how fast.','Run a PCA on the curve and build a PCA-weighted 2s5s10s butterfly.','Find the cheapest-to-deliver, the net basis and the implied repo rate for one Treasury future.','Explain one month’s move in the 10-year swap spread using funding, supply and dealer balance sheet.']},
+ {id:'natenberg',tk:'NATE',n:5,m0:6,m1:6,pages:592,title:'Option Volatility and Pricing',by:'Sheldon Natenberg',ed:'2nd edition, 2014',
+  writer:'Floor market maker in Chicago from 1982 to 2000, then a trainer at a proprietary trading firm.',
+  content:'25 chapters: pricing models, volatility, risk measures, dynamic hedging, spreads, skews. Exchange-traded options only.',
+  how:'The heaviest month by pages, so start early if you are ahead. Work the risk-measure and hedging chapters with a pricing sheet open.',
+  pair:'The option chapters in Tuckman and in Huggins, for swaptions.',
+  limit:'It has no chapter on swaptions.',
+  checks:['Explain delta, gamma, theta and vega, and how each changes with time and volatility.','Explain how a delta-hedged option makes or loses money when realised and implied volatility differ.','Describe a volatility skew, and one spread that takes a view on it.','Say what a swaption adds to this picture, using the option chapters in Tuckman or Huggins.']},
+ {id:'willer',tk:'WILL',n:6,m0:7,m1:7,pages:400,title:'Trading Global Macro Markets',by:'Willer and Saunders',ed:'2026',
+  writer:'Willer was a macro strategist and portfolio manager at Omega Advisors and RHG Capital, and now heads macro at Citi Research. Saunders has 20 years of buy-side portfolio work.',
+  content:'Back-tested frameworks for rates, credit, equities, commodities and FX; trading the cycle, data releases and policy meetings.',
+  how:'Take one framework at a time and test it against the last cycle you know. Write a central bank preview while you read the policy-meeting material.',
+  pair:'Colm O’Shea’s chapter in Hedge Fund Market Wizards.',
+  limit:'It appeared in 2026, so it has no track record yet.',
+  checks:['Write a one-page central bank preview: what is priced, what officials have signalled, the range of outcomes and a trade for each.','Place the economy in the cycle, and say what that has meant for rates, credit and equities.','For one data release, record the consensus, your forecast and the two-year yield’s reaction.','Express one macro view in rates, FX, an equity index, credit and oil. Choose one and defend it.']},
+ {id:'ilmanen',tk:'ILMA',n:7,m0:8,m1:9,pages:608,title:'Expected Returns',by:'Antti Ilmanen',ed:'2011',
+  writer:'Central bank portfolio manager, then strategist and trader at Salomon Brothers, senior portfolio manager at Brevan Howard, and now a principal at AQR.',
+  content:'Twelve case studies: equity, bond and credit premia; carry, trend and volatility selling; growth, inflation, liquidity and tail risk.',
+  how:'Two months. The twelve case studies are the core. For each one, write down the premium, the evidence for it and how it loses money.',
+  pair:'',
+  limit:'',
+  checks:['Explain where the bond risk premium comes from, and what has predicted it.','Define carry and trend for one asset class, and say when each has lost money.','Explain why selling volatility earns a premium, and how it fails.','Say how growth surprises and inflation surprises hit stocks and bonds differently.']},
+ {id:'dalio',tk:'DALI',n:8,m0:10,m1:10,pages:480,title:'Principles for Navigating Big Debt Crises',by:'Ray Dalio',ed:'2022 hardcover',
+  writer:'Founder of Bridgewater, with 50 years of macro investing.',
+  content:'A debt-cycle template; three crises in depth (2008, the 1930s, Weimar Germany); 48 shorter cases.',
+  how:'Read the template first, then the three long cases. Use the 48 short cases as tests: pick one and predict each stage before you read it.',
+  pair:'',
+  limit:'',
+  checks:['Describe the stages of the debt-cycle template in order, in your own words.','Explain how a deflationary debt crisis differs from an inflationary one.','List the ways a debt burden gets reduced, and say which of them push prices up.','Apply the template to one short case, and mark where it fits and where it does not.']},
+ {id:'carver',tk:'CARV',n:9,m0:11,m1:11,pages:325,title:'Systematic Trading',by:'Robert Carver',ed:'2015',
+  writer:'Exotic derivatives trader at Barclays. He built AHL’s fundamental macro strategy, then ran its fixed income book.',
+  content:'Testing rules; constant risk targeting; position and portfolio sizing; fitting discretionary trades into the frame.',
+  how:'Work the sizing arithmetic with your own capital figure. Apply it to paper trades before real ones.',
+  pair:'',
+  limit:'',
+  checks:['Set a volatility target and turn a forecast into a position size.','Explain why a trading rule is tested out of sample, and what over-fitting looks like.','Combine two rules across several instruments with weights you can defend.','Size one discretionary trade inside the same frame, with its stop.']},
+ {id:'donnelly',tk:'DONN',n:10,m0:12,m1:12,pages:514,title:'Alpha Trader',by:'Brent Donnelly',ed:'2021',
+  writer:'Trading currencies since 1995; senior FX trader at HSBC.',
+  content:'Self-knowledge and bias control; microstructure and narrative; risk management; the trade journal.',
+  how:'Start the trade journal the week you start the book, and use it for every paper or real trade from then on.',
+  pair:'',
+  limit:'',
+  checks:['Name your three most repeated errors, and write one rule against each.','Write a full trade plan: thesis, catalyst, what is priced, expression, size, stop and review date.','Set a loss limit for the day and for the month, and say what you do when you hit it.','Write your first monthly review: hit rate, and average win against average loss.']}
+];
+var BK={}; BOOKS.forEach(function(b){BK[b.id]=b;});
+var GATES=[
+ {id:'g1',after:'tuckman',m:3,items:['The Stage 1 exit test is done: T-accounts for the four plumbing events, the weekly H.4.1 read and the quarter-end SOFR note.','Your SOFR curve and your fitted Treasury curve reprice their inputs.']},
+ {id:'g2',after:'natenberg',m:6,items:['The Stage 2 exit test is done.','Carry, policy pricing and basis come from your own code.']},
+ {id:'g3',after:'ilmanen',m:9,items:['Six central bank previews are written and scored.','The cross-asset expression table exists.']},
+ {id:'g4',after:'donnelly',m:12,items:['Six months of journaled, sized trades, paper or real.','All thirteen builds are ticked.']}
+];
+var BUILDS=['T-accounts for the four plumbing events in Stage 1','SOFR curve and fitted Treasury curve that reprice their inputs','Carry and roll-down calculator for outrights, curve trades and butterflies','Meeting-by-meeting policy pricing from SOFR and fed funds futures','Cheapest-to-deliver, net basis and implied repo sheet for Treasury futures','PCA of the curve, with a PCA-weighted butterfly set against a 50:50 one','Swap spread monitor by tenor, with a one-paragraph driver note','Delta-hedged swaption profit-and-loss attribution','CPI component forecast and breakeven carry table','Central bank preview template, scored after each meeting','Cross-asset expression table for one macro view','Trend and carry futures backtest with costs','Trade journal with a monthly error review'];
+var STEPS=[1,7,30], STEPLBL=['1 day on','7 days on','30 days on'];
+var EXLBL={redid:'Redid them',skipped:'Skipped them',none:'There were none'};
+
+/* ---------------- small helpers ---------------- */
+var DAY=86400000;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function int(v){var n=Math.round(Number(v));return isFinite(n)?n:0;}
+function str(v,max){return (typeof v==='string'?v:'').slice(0,max||4000);}
+function clamp(n,a,b){return Math.min(b,Math.max(a,n));}
+function pad(n){return String(n).padStart(2,'0');}
+var NF=new Intl.NumberFormat('en-US');
+function fmt(n){return NF.format(Math.round(n));}
+function plural(n,w){return fmt(n)+' '+w+(Math.round(n)===1?'':'s');}
+function dn(s){var p=s.split('-');return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/DAY);}
+function ds(n){var d=new Date(n*DAY);return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());}
+function isDate(s){return typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&ds(dn(s))===s;}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function addDays(s,n){return ds(dn(s)+n);}
+function addMonths(s,n){var p=s.split('-'),y=+p[0],m=+p[1]-1+n,d=+p[2];var yy=y+Math.floor(m/12),mm=((m%12)+12)%12;var last=new Date(Date.UTC(yy,mm+1,0)).getUTCDate();return yy+'-'+pad(mm+1)+'-'+pad(Math.min(d,last));}
+function weekStart(s){var n=dn(s),dow=new Date(n*DAY).getUTCDay();return ds(n-((dow+6)%7));}
+var DF={
+ d:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'}),
+ dy:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),
+ wd:new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),
+ lg:new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}),
+ st:new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'2-digit',timeZone:'UTC'})
+};
+function fd(s,k){return isDate(s)?DF[k||'dy'].format(new Date(dn(s)*DAY)):'';}
+function hm(min){min=Math.max(1,Math.round(min));if(min<60)return min+' min';var h=Math.floor(min/60),m=min%60;return h+' h'+(m?' '+m+' min':'');}
+function hrs(min){return String(Math.round(min/6)/10);}
+function mlab(b){return b.m1>b.m0?b.m0+'–'+b.m1:String(b.m0);}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function merge(a,b){Object.keys(b).forEach(function(k){var v=b[k];if(v&&typeof v==='object'&&!Array.isArray(v)){if(!a[k]||typeof a[k]!=='object'||Array.isArray(a[k]))a[k]={};merge(a[k],v);}else a[k]=v;});return a;}
+var LS={get:function(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null;}catch(e){return null;}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del:function(k){try{localStorage.removeItem(k);}catch(e){}}};
+var K_CACHE='mrd.cache.v1',K_OUT='mrd.outbox.v1',K_DRAFT='mrd.draft.v1';
+var IDRE=/^[\w.~:@+-]{1,80}$/;
+
+/* ---------------- store: a local copy, a queue of changes, and the saved log ---------------- */
+var db=null,dl=null,owner=null,readOnly=false,dbState='pending',flushing=false,fails=0,retryT=0,dropped=0;
+var ready={},slow={};
+var base=(function(){var c=LS.get(K_CACHE),o={sessions:{},books:{},meta:{}};if(c&&typeof c==='object')Object.keys(o).forEach(function(k){if(c[k]&&typeof c[k]==='object'&&!Array.isArray(c[k]))o[k]=c[k];});return o;})();
+var outbox=(function(){var a=LS.get(K_OUT);if(!Array.isArray(a))return [];return a.filter(function(o){return o&&typeof o.path==='string'&&/^(sessions|books|meta)\/[\w.~:@+-]{1,80}$/.test(o.path)&&(o.t==='set'||o.t==='patch'||o.t==='del');}).map(function(o){return {t:o.t,path:o.path,d:(o.d&&typeof o.d==='object')?o.d:{},nc:!!o.nc};});})();
+var S={sessions:{},books:{},meta:{}};
+
+function applyOp(tree,op){
+  var p=op.path.split('/'),c=tree[p[0]]||(tree[p[0]]={}),id=p[1];
+  if(op.t==='del'){delete c[id];}
+  else if(op.t==='set'){c[id]=clone(op.d);}
+  else{if(!c[id]||typeof c[id]!=='object'){if(op.nc)return;c[id]={};}merge(c[id],clone(op.d));}
+}
+function rebuild(){
+  var tree={sessions:clone(base.sessions||{}),books:clone(base.books||{}),meta:clone(base.meta||{})};
+  outbox.forEach(function(op){applyOp(tree,op);});
+  S=tree;
+}
+function enqueue(op){
+  for(var i=outbox.length-1;i>=0;i--){
+    var o=outbox[i];
+    if(o.path!==op.path)continue;
+    if(o.sent)break;
+    if(op.t==='patch'){if(o.t==='del')return;merge(o.d,clone(op.d));return;}
+    outbox.splice(i,1);break;
+  }
+  outbox.push({t:op.t,path:op.path,d:op.d?clone(op.d):{},nc:!!op.nc});
+}
+function saveOut(){LS.set(K_OUT,outbox.map(function(o){return {t:o.t,path:o.path,d:o.d,nc:o.nc};}));}
+var cacheT=0;
+function saveCache(){clearTimeout(cacheT);cacheT=setTimeout(function(){LS.set(K_CACHE,base);},300);}
+function write(op){
+  if(readOnly){toast('This log is view only, so the change was not saved.');return false;}
+  enqueue(op);saveOut();rebuild();render();flush();return true;
+}
+function sendOp(op){
+  var ref=db.doc(op.path);
+  if(op.t==='del')return ref.delete();
+  if(op.t==='set')return ref.set(clone(op.d));
+  return ref.update(clone(op.d)).catch(function(e){
+    if(e&&e.code==='invalid_argument'&&!op.nc)return ref.set(clone(op.d));
+    throw e;
+  });
+}
+function flush(){
+  if(flushing||!db||readOnly||!outbox.length)return;
+  flushing=true;clearTimeout(retryT);
+  (function next(){
+    if(!outbox.length){flushing=false;fails=0;renderStatus();return;}
+    var op=outbox[0];op.sent=true;
+    Promise.resolve().then(function(){return sendOp(op);}).then(function(){
+      var i=outbox.indexOf(op);if(i>=0)outbox.splice(i,1);
+      fails=0;saveOut();renderStatus();next();
+    },function(e){
+      var code=e&&e.code;op.sent=false;
+      if(code==='invalid_argument'||code==='transform_error'){
+        var i=outbox.indexOf(op);if(i>=0)outbox.splice(i,1);
+        saveOut();
+        if(owner!==true&&op.t!=='patch'){readOnly=true;outbox=[];saveOut();flushing=false;rebuild();render();return;}
+        if(!op.nc){dropped++;toast('One change was refused and could not be saved.');}
+        rebuild();render();next();return;
+      }
+      flushing=false;fails++;
+      if(code==='quota_exceeded'){toast('Your log is full, so the change is waiting in this browser.');}
+      else if(fails<=6){retryT=setTimeout(flush,[2000,5000,12000,30000,60000,60000][fails-1]+Math.random()*800);}
+      renderStatus();
+    });
+  })();
+  renderStatus();
+}
+function listen(name,q,tries){
+  var timer=setTimeout(function(){slow[name]=true;render();},10000);
+  q.onSnapshot(function(snap){
+    var m={};
+    snap.docs.forEach(function(d){if(!IDRE.test(d.id))return;var v=d.data();if(v&&typeof v==='object')m[d.id]=clone(v);});
+    base[name]=m;
+    if(!snap.metadata||!snap.metadata.fromCache){ready[name]=true;slow[name]=false;clearTimeout(timer);}
+    saveCache();rebuild();render();
+  },function(){
+    clearTimeout(timer);slow[name]=true;render();
+    if((tries||0)<3)setTimeout(function(){try{listen(name,q,(tries||0)+1);}catch(e){}},15000);
+  });
+}
+function connect(){
+  var c=self.claude,use=(c&&typeof c.use==='function')?function(n){try{return Promise.resolve(c.use(n)).catch(function(){return null;});}catch(e){return Promise.resolve(null);}}:null;
+  if(!use){dbState='none';render();return;}
+  use('downloads').then(function(d){dl=d||null;renderExports();});
+  use('user').then(function(u){if(!u||typeof u.isOwner!=='function')return;return Promise.resolve(u.isOwner()).then(function(o){if(o===true||o===false)owner=o;if(owner===false){readOnly=true;outbox=[];saveOut();rebuild();render();}});}).catch(function(){});
+  use('db').then(function(d){
+    if(!d){dbState='none';render();return;}
+    db=d;dbState='ok';
+    try{
+      listen('sessions',db.collection('sessions').orderBy('date','desc').limit(1000));
+      listen('books',db.collection('books'));
+      listen('meta',db.collection('meta'));
+    }catch(e){slow.sessions=slow.books=slow.meta=true;}
+    flush();render();
+  });
+}
+
+/* ---------------- reading the state ---------------- */
+function normS(id,d){
+  if(!d||typeof d!=='object'||!isDate(d.date))return null;
+  if(d.book!==OTHER&&!BK[d.book])return null;
+  var from=clamp(int(d.from),0,99999),to=clamp(int(d.to),0,99999);
+  var rv=null;
+  if(d.rv&&typeof d.rv==='object')rv={step:clamp(int(d.rv.step),0,3),due:isDate(d.rv.due)?d.rv.due:''};
+  return {id:id,date:d.date,book:d.book,title:str(d.title,120),from:from,to:to,pages:Math.max(0,to-from),min:clamp(int(d.min),0,1440),
+    ex:EXLBL[d.ex]?d.ex:'',q:str(d.q,600),sum:str(d.sum,1500),use:str(d.use,800),open:str(d.open,800),at:str(d.at,40),rv:rv};
+}
+function derive(t){
+  var set=(S.meta&&S.meta.settings&&typeof S.meta.settings==='object')?S.meta.settings:{};
+  var ck=(S.meta&&S.meta.checks&&typeof S.meta.checks==='object')?S.meta.checks:{};
+  var start=isDate(set.start)?set.start:'';
+  var s0=start||t,end=addMonths(s0,12);
+  var h=int(set.hours);var hoursTarget=(h>=1&&h<=80)?h:8;
+  var ses=[];
+  Object.keys(S.sessions||{}).forEach(function(id){var x=normS(id,S.sessions[id]);if(x)ses.push(x);});
+  ses.sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.at<b.at?-1:a.at>b.at?1:a.id<b.id?-1:1;});
+  var by={};ses.forEach(function(x){(by[x.book]||(by[x.book]=[])).push(x);});
+  var tp=0,tm=0;
+  var books=BOOKS.map(function(b){
+    var st=(S.books&&S.books[b.id]&&typeof S.books[b.id]==='object')?S.books[b.id]:{};
+    var sp=int(st.pages),pages=(sp>=20&&sp<=5000)?sp:b.pages;
+    var list=by[b.id]||[],cur=0,min=0,read=0,rp=0,rm=0;
+    list.forEach(function(x){cur=Math.max(cur,x.to);min+=x.min;read+=x.pages;if(x.pages>0&&x.min>0){rp+=x.pages;rm+=x.min;}});
+    tp+=rp;tm+=rm;
+    var done=isDate(st.done)?st.done:'';
+    cur=done?pages:Math.min(cur,pages);
+    var o={};Object.keys(b).forEach(function(k){o[k]=b[k];});
+    o.pages=pages;o.cur=cur;o.done=done;o.ws=addMonths(s0,b.m0-1);o.we=addMonths(s0,b.m1);o.min=min;o.read=read;o.list=list;
+    o.speed=(rm>=20&&rp>0)?rp/rm*60:0;o.ck=(st.checks&&typeof st.checks==='object')?st.checks:{};o.note=str(st.note,4000);
+    return o;
+  });
+  var total=0,actual=0;books.forEach(function(b){total+=b.pages;actual+=b.cur;});
+  var active=null;for(var i=0;i<books.length;i++){if(!books[i].done){active=books[i];break;}}
+  var nt=dn(t),w0=weekStart(t),n0=dn(w0);
+  var week={w0:w0,min:0,pages:0,n:0,days:{}},totalMin=0,recent=0,firstPlan=0,dates={};
+  ses.forEach(function(x){
+    var d=dn(x.date);totalMin+=x.min;dates[x.date]=1;
+    if(d>=n0&&d<n0+7){week.min+=x.min;week.n++;week.days[d-n0]=1;if(x.book!==OTHER)week.pages+=x.pages;}
+    if(x.book!==OTHER){if(!firstPlan)firstPlan=d;if(d>nt-28&&d<=nt)recent+=x.pages;}
+  });
+  var span=firstPlan?clamp((nt-Math.max(firstPlan,nt-27)+1)/7,1,4):4;
+  var recentPace=recent/span;
+  var streak=0,dd=nt;if(!dates[t])dd--;while(dates[ds(dd)]){streak++;dd--;}
+  var best=0,run=0,prev=null;Object.keys(dates).sort().forEach(function(k){var n=dn(k);run=(prev!==null&&n===prev+1)?run+1:1;if(run>best)best=run;prev=n;});
+  var reviews=ses.filter(function(x){return x.rv&&x.rv.due&&x.rv.step<3&&x.sum&&x.rv.due<=t;}).sort(function(a,b){return a.rv.due<b.rv.due?-1:a.rv.due>b.rv.due?1:0;});
+  var D={t:t,start:start,s0:s0,end:end,hoursTarget:hoursTarget,ck:ck,ses:ses,books:books,total:total,actual:actual,active:active,week:week,
+    totalMin:totalMin,speed:(tm>=20&&tp>0)?tp/tm*60:0,recentPace:recentPace,streak:streak,best:best,reviews:reviews};
+  D.G=guide(D);
+  return D;
+}
+function plannedAt(D,day){
+  var n=dn(day),s=0;
+  D.books.forEach(function(b){var a=dn(b.ws),e=dn(b.we);s+=b.pages*clamp((n-a)/(e-a),0,1);});
+  return s;
+}
+function guide(D){
+  var b=D.active,t=D.t;if(!b)return {mode:'alldone'};
+  var n0=dn(weekStart(t)),n1=n0+7,nt=dn(t),ns=dn(b.ws),ne=dn(b.we),nEnd=dn(D.end);
+  var p0=0;b.list.forEach(function(x){if(dn(x.date)<n0)p0=Math.max(p0,x.to);});p0=Math.min(p0,b.pages);
+  var left0=b.pages-p0,target,perWeek;
+  if(ne>n0){
+    var bs=(p0>0||ns<=n0||ns>=n1)?n0:ns;
+    var perDay=left0/Math.max(1,ne-bs);
+    target=Math.min(b.pages,Math.ceil(p0+perDay*(Math.min(n1,ne)-bs)-1e-9));
+    perWeek=Math.min(left0,perDay*7);
+  }else{
+    var rem=(D.total-D.actual)+(b.cur-p0);
+    perWeek=nEnd>n0?rem/Math.max(1,(nEnd-n0)/7):(D.recentPace||D.total/52);
+    target=Math.min(b.pages,Math.ceil(p0+perWeek-1e-9));
+  }
+  var mode=nt>=nEnd?'over':nt>=ne?'late':nt<ns?'early':'window';
+  var leftWeek=Math.max(0,target-b.cur),daysLeft=n1-nt;
+  var needWeek=nEnd>nt?Math.ceil((D.total-D.actual)/Math.max(1,(nEnd-nt)/7)):0;
+  return {mode:mode,b:b,p0:p0,target:target,leftWeek:leftWeek,daysLeft:daysLeft,todayPages:leftWeek?Math.ceil(leftWeek/daysLeft):0,perWeek:Math.ceil(perWeek),needWeek:needWeek};
+}
+function planStatus(D){
+  if(!D.active)return {cls:'good',text:'All ten read'};
+  if(!D.start)return {cls:'neutral',text:'No start date yet'};
+  var nt=dn(D.t),ns=dn(D.s0);
+  if(nt<ns)return {cls:'neutral',text:'Starts in '+plural(ns-nt,'day')+(D.actual?', '+fmt(D.actual)+' pages read early':'')};
+  var delta=Math.round(D.actual-plannedAt(D,D.t));
+  if(Math.abs(delta)<=3)return {cls:'good',text:'On plan',delta:delta};
+  if(delta>0)return {cls:'good',text:plural(delta,'page')+' ahead of plan',delta:delta};
+  var days=Math.max(1,Math.round(-delta/(D.total/Math.max(1,dn(D.end)-ns))));
+  return {cls:days>10?'bad':'warn',text:plural(-delta,'page')+' behind plan, about '+plural(days,'day'),delta:delta};
+}
+
+/* ---------------- drawing ---------------- */
+var UI={view:'today',open:{},shown:{},rvAll:false,confirm:'',logN:50,filter:{book:'',notes:false,q:''},edit:'',touched:{book:false,from:false,date:false},timer:{t0:0},after:null};
+var lastD=null,raf=0,anyDirty=false;
+function setHTML(el,html){
+  if(!el||el._h===html)return;
+  var a=document.activeElement;
+  if(a&&el.contains(a)&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.type!=='checkbox'&&a.type!=='radio'){el._dirty=true;anyDirty=true;return;}
+  var fk=(a&&a!==document.body&&el.contains(a))?a.getAttribute('data-fk'):null;
+  el.innerHTML=html;el._h=html;el._dirty=false;
+  if(fk){var all=el.querySelectorAll('[data-fk]');for(var i=0;i<all.length;i++){if(all[i].getAttribute('data-fk')===fk){try{all[i].focus({preventScroll:true});}catch(e){}break;}}}
+}
+function render(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;doRender();});}
+function doRender(){
+  var D=derive(todayStr());lastD=D;anyDirty=false;
+  renderStatus();
+  if(UI.view==='today'){renderHead(D);renderTicket(D);renderReviews(D);renderWeek(D);setHTML($('sheet-today'),sheetHTML(D));syncForm(D);}
+  else if(UI.view==='plan'){renderPlanHead(D);setHTML($('sheet-plan'),sheetHTML(D));renderBooks(D);renderBuilds(D);}
+  else if(UI.view==='log'){renderLog(D);}
+  else{renderProgress(D);}
+  if(UI.after){var f=UI.after;UI.after=null;try{f();}catch(e){}}
+}
+function renderStatus(){
+  var el=$('sync'),txt,cls='';
+  if(readOnly){txt='View only';}
+  else if(dbState==='pending'){txt=outbox.length?'Connecting, '+plural(outbox.length,'change')+' waiting':'Connecting…';}
+  else if(dbState==='none'){txt='Kept in this browser only';cls='warn';}
+  else if(outbox.length){txt=fails?'Not saved yet, retrying':'Saving…';if(fails)cls='warn';}
+  else if((slow.sessions||slow.books||slow.meta)&&!(ready.sessions&&ready.books&&ready.meta)){txt='Can’t reach your log yet';cls='warn';}
+  else{txt='Saved';cls='good';}
+  if(el.textContent!==txt)el.textContent=txt;
+  el.className='sync'+(cls?' '+cls:'');
+}
+function renderHead(D){
+  var st=planStatus(D),t=D.t,title;
+  var nt=dn(t),ns=dn(D.s0);
+  if(!D.active)title='All ten coupons clipped';
+  else if(!D.start)title='Ten books, twelve months';
+  else if(nt<ns)title='Your plan starts '+fd(D.s0,'dy');
+  else if(nt>=dn(D.end))title='Month 12 ended '+fd(addDays(D.end,-1),'dy');
+  else{var m=1;while(m<12&&nt>=dn(addMonths(D.s0,m)))m++;title='Week '+Math.min(53,Math.floor((nt-ns)/7)+1)+' of 52, month '+m+' of 12';}
+  var h='<div class="th-row"><div><p class="eyebrow">'+esc(fd(t,'lg'))+'</p><h1>'+esc(title)+'</h1></div><span class="chip '+st.cls+'">'+esc(st.text)+'</span></div>';
+  var known=dbState==='none'||ready.meta||slow.meta;
+  if(!D.start&&known&&!readOnly)h+='<div class="setup"><div><strong>Set your start date</strong><p>The plan runs for twelve months from this date. Until you set it, the months are counted from today.</p></div><div class="setup-row"><input type="date" id="q-start" value="'+t+'" aria-label="Start date"><button type="button" class="btn primary" data-act="set-start" data-fk="set-start">Start the plan</button></div></div>';
+  if(readOnly)h+='<p class="note">You are viewing someone else’s reading log. You can read it but not change it.</p>';
+  else if(dbState==='none')h+='<p class="note">This view is not connected to your saved log. What you enter is kept in this browser and is sent to the log when the page connects.</p>';
+  if(dropped)h+='<p class="note">'+plural(dropped,'change')+' could not be saved. Enter '+(dropped===1?'it':'them')+' again.</p>';
+  setHTML($('t-head'),h);
+}
+function renderTicket(D){
+  var G=D.G,el=$('ticket');
+  if(G.mode==='alldone'){
+    setHTML(el,'<div class="tk-top"><span>Plan complete</span></div><h2 class="tk-title">Ten books read</h2><p class="tk-note">'+fmt(D.total)+' pages across ten books. Keep the reviews going, and keep the trade journal.</p><div class="tk-actions"><button type="button" class="btn" data-act="go" data-id="progress" data-fk="tk-go">See your year</button></div>');
+    return;
+  }
+  var b=G.b,pct=b.pages?b.cur/b.pages*100:0,tp=b.pages?G.target/b.pages*100:0;
+  var sp=b.speed||D.speed,est=(sp&&G.todayPages)?'about '+hm(G.todayPages/sp*60):(G.todayPages?plural(G.daysLeft,'day')+' left this week':'');
+  var last=fd(addDays(b.we,-1),'dy'),note;
+  if(!D.start)note='At '+fmt(G.perWeek)+' pages a week you finish this book in '+(b.m1>b.m0?'two months':'a month')+'.';
+  else if(dn(D.t)<dn(D.s0))note='The plan gives this book until '+last+'. Pages you read before the start date put you ahead.';
+  else if(G.mode==='window')note='The plan gives this book until '+last+'. '+fmt(G.perWeek)+' pages a week finishes it on time.';
+  else if(G.mode==='early')note='You are ahead: the plan starts this book on '+fd(b.ws,'dy')+'. '+fmt(G.perWeek)+' pages a week still finishes it by '+last+'.';
+  else if(G.mode==='late')note='This book’s time in the plan ended on '+last+'. To finish all ten by '+fd(addDays(D.end,-1),'dy')+', read '+fmt(G.needWeek)+' pages a week from now.';
+  else note='The twelve months ended on '+fd(addDays(D.end,-1),'dy')+'. At '+fmt(G.perWeek)+' pages a week, the rest of the list takes about '+plural(Math.ceil((D.total-D.actual)/Math.max(1,G.perWeek)),'week')+'.';
+  var h='<div class="tk-top"><span>Now reading</span><span>№ '+pad(b.n)+'</span><span>Month '+mlab(b)+'</span><span class="tick">'+b.tk+'</span></div>'+
+    '<h2 class="tk-title">'+esc(b.title)+'</h2><p class="tk-by">'+esc(b.by)+', '+fmt(b.pages)+' pages</p>'+
+    '<div class="bar" role="img" aria-label="Page '+b.cur+' of '+b.pages+'"><i style="width:'+pct.toFixed(1)+'%"></i>'+(G.leftWeek?'<b style="left:'+tp.toFixed(1)+'%"></b>':'')+'</div>'+
+    '<div class="bar-key"><span>'+Math.round(pct)+'% read</span>'+(G.leftWeek?'<span>The mark is this week’s target</span>':'')+'</div>'+
+    '<div class="tk-nums">'+
+      '<div><span class="lbl">You are on</span><strong>p. '+fmt(b.cur)+'</strong><span class="of">of '+fmt(b.pages)+'</span></div>'+
+      '<div><span class="lbl">This week, read to</span><strong>p. '+fmt(G.target)+'</strong><span class="of">'+(G.leftWeek?plural(G.leftWeek,'page')+' to go':'target reached')+'</span></div>'+
+      '<div><span class="lbl">Today</span><strong>'+(G.todayPages?plural(G.todayPages,'page'):'Done')+'</strong><span class="of">'+(G.todayPages?esc(est):'anything more puts you ahead')+'</span></div>'+
+    '</div>'+
+    '<p class="tk-note">'+esc(note)+'</p>'+
+    '<p class="tk-how"><strong>How to read it.</strong> '+esc(b.how)+(b.pair?' <strong>Alongside.</strong> '+esc(b.pair):'')+'</p>'+
+    '<div class="tk-actions">'+(readOnly?'':'<button type="button" class="btn primary" data-act="focus-form" data-fk="tk-log">Log pages</button>')+'<button type="button" class="btn" data-act="open-book" data-id="'+b.id+'" data-fk="tk-guide">Open the guide for this book</button></div>';
+  setHTML(el,h);
+}
+function sLabel(s){
+  if(s.book===OTHER)return esc(s.title||'Other reading')+(s.to>0?', pp. '+fmt(s.from)+'–'+fmt(s.to):'');
+  return BK[s.book].tk+' pp. '+fmt(s.from)+'–'+fmt(s.to);
+}
+function renderReviews(D){
+  var due=D.reviews,h='<div class="sec-h"><h2>Reviews due</h2>'+(due.length?'<span class="chip now">'+due.length+' due</span>':'')+'</div>';
+  if(!due.length)h+='<p class="muted">Nothing is due. What you write from memory in step 3 comes back here after 1, 7 and 30 days, so you can test what stayed.</p>';
+  else{
+    var list=UI.rvAll?due:due.slice(0,3);
+    list.forEach(function(s){
+      var id=esc(s.id);
+      h+='<div class="rv"><div class="rv-meta">'+STEPLBL[s.rv.step]+' · '+sLabel(s)+' · read '+esc(fd(s.date,'d'))+'</div>'+
+        '<p class="rv-q">'+(s.q?esc(s.q):'What did these pages say? Answer from memory before you look.')+'</p>';
+      if(UI.shown[s.id]){
+        h+='<p class="rv-note">'+esc(s.sum)+'</p>';
+        if(!readOnly)h+='<div class="rv-act"><button type="button" class="btn sm primary" data-act="rv-ok" data-id="'+id+'" data-fk="rv-ok-'+id+'">Still clear</button><button type="button" class="btn sm" data-act="rv-again" data-id="'+id+'" data-fk="rv-ag-'+id+'">Lost it, I will re-read</button></div>';
+      }else h+='<div class="rv-act"><button type="button" class="btn sm" data-act="rv-show" data-id="'+id+'" data-fk="rv-ok-'+id+'">Show my note</button></div>';
+      h+='</div>';
+    });
+    if(due.length>3)h+='<div class="rv-more"><button type="button" class="btn sm ghost" data-act="rv-all" data-fk="rv-all">'+(UI.rvAll?'Show fewer':'Show all '+due.length)+'</button></div>';
+  }
+  setHTML($('reviews'),h);
+}
+function renderWeek(D){
+  var w=D.week,tgt=D.hoursTarget*60,pct=clamp(w.min/tgt*100,0,100),names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],ti=dn(D.t)-dn(w.w0);
+  var h='<div class="sec-h"><h2>This week</h2><span class="muted num">'+esc(fd(w.w0,'d'))+' – '+esc(fd(addDays(w.w0,6),'d'))+'</span></div>'+
+    '<div class="wk-row"><span class="meter'+(w.min>=tgt?' full':'')+'"><i style="width:'+pct.toFixed(1)+'%"></i></span><span class="num">'+hrs(w.min)+' of '+D.hoursTarget+' h</span></div><div class="days">';
+  names.forEach(function(n,i){h+='<span class="'+(w.days[i]?'on':'')+(i===ti?' is-today':'')+'">'+n+'</span>';});
+  h+='</div><div class="wk-stats"><span><b>'+fmt(w.pages)+'</b> pages</span><span><b>'+w.n+'</b> '+(w.n===1?'session':'sessions')+'</span><span>Days in a row <b>'+D.streak+'</b></span>'+(D.speed?'<span>Speed <b>'+Math.round(D.speed)+'</b> pages an hour</span>':'')+'</div>';
+  setHTML($('week'),h);
+}
+function sheetHTML(D){
+  var done=0;D.books.forEach(function(b){if(b.done)done++;});
+  var h='<div class="sheet-cap"><h2>Coupon sheet</h2><span class="muted">One coupon a book. Finish the book to clip it. '+done+' of 10 clipped.</span></div><div class="sheet">';
+  D.books.forEach(function(b){
+    var now=D.active&&D.active.id===b.id,pct=b.pages?b.cur/b.pages*100:0;
+    h+='<button type="button" class="cpn'+(b.done?' is-done':'')+(now?' is-now':'')+'" data-act="open-book" data-id="'+b.id+'" data-fk="cp-'+b.id+'" aria-label="'+esc(b.title)+', '+(b.done?'finished':'page '+b.cur+' of '+b.pages)+'. Open its guide.">'+
+      '<span class="cpn-top"><span>№ '+pad(b.n)+'</span><span>M'+mlab(b)+'</span></span><span class="cpn-tk">'+b.tk+'</span><span class="cpn-title">'+esc(b.title)+'</span>'+
+      (b.done?'<span class="stamp">Read '+esc(DF.st.format(new Date(dn(b.done)*DAY)))+'</span>':'')+
+      '<span class="cpn-bar"><i style="width:'+pct.toFixed(1)+'%"></i></span><span class="cpn-pg">'+fmt(b.cur)+' / '+fmt(b.pages)+'</span></button>';
+  });
+  return h+'</div>';
+}
+function renderPlanHead(D){
+  var a=document.activeElement,ss=$('s-start'),sh=$('s-hours');
+  if(a!==ss&&ss.value!==D.start)ss.value=D.start;
+  if(a!==sh&&sh.value!==String(D.hoursTarget))sh.value=String(D.hoursTarget);
+  ss.disabled=sh.disabled=readOnly;
+  var pw=Math.round(D.total/52);
+  $('s-sum').textContent=(D.start?'Month 12 ends on '+fd(addDays(D.end,-1),'dy')+'. ':'Set a start date to put dates on the months. ')+fmt(D.total)+' pages in all, about '+pw+' a week'+(D.speed?', or '+hrs(pw/D.speed*60)+' hours at your speed.':'.');
+}
+function bookHTML(b,D){
+  var id=b.id,active=D.active&&D.active.id===id,past=D.start&&dn(D.t)>=dn(b.we),pct=b.pages?b.cur/b.pages*100:0,dis=readOnly?' disabled':'',chip;
+  if(b.done)chip='<span class="chip good">Read '+esc(fd(b.done,'d'))+'</span>';
+  else if(past)chip='<span class="chip warn">Past its month</span>';
+  else if(active)chip='<span class="chip now">Reading now</span>';
+  else chip='<span class="chip neutral">'+(b.cur?'Started':'To come')+'</span>';
+  var win=D.start?fd(b.ws,'d')+' – '+fd(addDays(b.we,-1),'dy'):'Month '+mlab(b);
+  var months=b.m1-b.m0+1,perWeek=Math.round(b.pages/((dn(b.we)-dn(b.ws))/7)),nck=0;
+  b.checks.forEach(function(_,i){if(b.ck['c'+i]===true)nck++;});
+  var h='<details class="bk"'+(UI.open[id]?' open':'')+' data-book="'+id+'"><summary data-fk="sum-'+id+'">'+
+    '<span class="bk-id"><span class="bk-no">№ '+pad(b.n)+' · M'+mlab(b)+'</span><span class="bk-tk">'+b.tk+'</span></span>'+
+    '<span class="bk-main"><span class="bk-title">'+esc(b.title)+'</span><span class="bk-sub">'+esc(b.by)+', '+esc(b.ed)+'</span>'+
+      '<span class="bk-prog"><span class="meter'+(b.done?' full':'')+'"><i style="width:'+pct.toFixed(1)+'%"></i></span><span class="num">p. '+fmt(b.cur)+' of '+fmt(b.pages)+' · '+nck+' of '+b.checks.length+' checks</span></span></span>'+
+    '<span class="bk-side">'+chip+'<span class="bk-win">'+esc(win)+'</span></span></summary>'+
+    '<div class="bk-body"><div>'+
+      '<h3>The writer</h3><p>'+esc(b.writer)+'</p>'+
+      '<h3>What is in it</h3><p>'+esc(b.content)+'</p>'+
+      '<h3>How to read it</h3><p>'+esc(b.how)+'</p>'+
+      (b.pair?'<h3>Read alongside</h3><p>'+esc(b.pair)+'</p>':'')+
+      (b.limit?'<h3>Its limit</h3><p>'+esc(b.limit)+'</p>':'')+
+      '<h3>Pace</h3><p>'+fmt(b.pages)+' pages in '+(months===1?'one month':'two months')+': about '+perWeek+' a week.</p>'+
+    '</div><div>'+
+      '<h3>Can you do this yet?</h3><ul class="cklist">';
+  b.checks.forEach(function(c,i){h+='<li><label><input type="checkbox" class="ck" id="ck-'+id+'-'+i+'" data-book="'+id+'" data-i="'+i+'" data-fk="ck-'+id+'-'+i+'"'+(b.ck['c'+i]===true?' checked':'')+dis+'><span>'+esc(c)+'</span></label></li>';});
+  h+='</ul><label class="fld"><span>What I keep from this book</span><textarea class="bknote" id="nt-'+id+'" data-book="'+id+'" rows="4" maxlength="4000"'+dis+'>'+esc(b.note)+'</textarea></label>'+
+      '<div class="bk-row"><label class="fld w150"><span>Pages in your copy</span><input type="number" class="bkpages" id="pg-'+id+'" data-book="'+id+'" inputmode="numeric" min="20" max="5000" step="1" value="'+b.pages+'"'+dis+'></label>';
+  if(!readOnly)h+=(b.done?'<button type="button" class="btn" data-act="reopen" data-id="'+id+'" data-fk="fin-'+id+'">Reopen</button>':'<button type="button" class="btn" data-act="finish" data-id="'+id+'" data-fk="fin-'+id+'">Mark as finished</button>')+
+      '<button type="button" class="btn" data-act="log-book" data-id="'+id+'" data-fk="lg-'+id+'">Log pages</button>';
+  h+='<button type="button" class="btn ghost" data-act="see-notes" data-id="'+id+'" data-fk="sn-'+id+'">'+plural(b.list.length,'session')+'</button></div>'+
+      '<p class="hint">The page count comes from the publisher’s or a bookseller’s listing. Change it to the last page of your copy.</p>'+
+    '</div></div></details>';
+  return h;
+}
+function buildsDone(D){var n=0;for(var i=1;i<=13;i++)if(D.ck['b'+i]===true)n++;return n;}
+function gateHTML(g,D){
+  var nb=buildsDone(D),vals=g.items.map(function(_,i){return (g.id==='g4'&&i===1)?nb===13:D.ck[g.id+'_'+i]===true;});
+  var pass=vals.every(Boolean),date=D.start?fd(addDays(addMonths(D.s0,g.m),-1),'dy'):'';
+  var h='<section class="gate'+(pass?' pass':'')+'"><div><p class="eyebrow">End of month '+g.m+(date?' · '+esc(date):'')+'</p><h3 class="gate-t">Gate '+g.id.charAt(1)+'</h3>'+(pass?'<span class="chip good">Passed</span>':'<span class="chip neutral">Not passed yet</span>')+'</div><div class="gate-list"><h3>Move on only when</h3><ul class="cklist">';
+  g.items.forEach(function(it,i){
+    var derived=g.id==='g4'&&i===1,k=g.id+'_'+i;
+    h+='<li><label><input type="checkbox" class="gk" id="gk-'+k+'" data-k="'+k+'" data-fk="gk-'+k+'"'+(vals[i]?' checked':'')+((derived||readOnly)?' disabled':'')+'><span>'+esc(it)+(derived?' <span class="muted num">('+nb+' of 13)</span>':'')+'</span></label></li>';
+  });
+  return h+'</ul></div></section>';
+}
+function renderBooks(D){
+  var host=$('books');
+  if(!host._made){
+    var h='';
+    BOOKS.forEach(function(b){h+='<div id="slot-'+b.id+'"></div>';GATES.forEach(function(g){if(g.after===b.id)h+='<div id="slot-'+g.id+'"></div>';});});
+    host.innerHTML=h;host._made=true;
+  }
+  D.books.forEach(function(b){setHTML($('slot-'+b.id),bookHTML(b,D));});
+  GATES.forEach(function(g){setHTML($('slot-'+g.id),gateHTML(g,D));});
+}
+function renderBuilds(D){
+  var n=buildsDone(D),h='<div class="sec-h"><h2>Thirteen builds</h2><span class="muted num">'+n+' of 13 done</span></div>'+
+    '<p class="lede">The reading counts when you can rebuild the numbers yourself. Tick a build when it runs on your own screen. The <a href="'+CURRICULUM+'">curriculum document</a> has the exit tests, the daily routine and the data sources.</p><ul class="cklist two">';
+  BUILDS.forEach(function(t,i){var k='b'+(i+1);h+='<li><label><input type="checkbox" class="gk" id="gk-'+k+'" data-k="'+k+'" data-fk="gk-'+k+'"'+(D.ck[k]===true?' checked':'')+(readOnly?' disabled':'')+'><span>'+esc(t)+'</span></label></li>';});
+  setHTML($('builds'),h+'</ul>');
+}
+function logRows(D){
+  var f=UI.filter,rows=D.ses.slice().reverse();
+  if(f.book)rows=rows.filter(function(x){return x.book===f.book;});
+  if(f.notes)rows=rows.filter(function(x){return x.q||x.sum||x.use||x.open;});
+  if(f.q){var q=f.q.toLowerCase();rows=rows.filter(function(x){return (x.q+'\n'+x.sum+'\n'+x.use+'\n'+x.open+'\n'+x.title).toLowerCase().indexOf(q)>=0;});}
+  return rows;
+}
+function renderLog(D){
+  var rows=logRows(D),f=UI.filter,filtered=!!(f.book||f.notes||f.q),pages=0,min=0;
+  rows.forEach(function(x){pages+=x.pages;min+=x.min;});
+  $('log-sum').textContent=D.ses.length?plural(rows.length,'session')+', '+fmt(pages)+' pages and '+hrs(min)+' hours'+(filtered?' match this filter.':' so far.'):'Every session you save is listed here, newest first.';
+  var h;
+  if(!rows.length){
+    h='<p class="empty">'+(D.ses.length?'No session matches this filter.':'No sessions yet. Log your first one under Today.')+'</p>';
+  }else{
+    h='<table class="blotter"><thead><tr><th>Date</th><th>Book</th><th class="n">Pages</th><th class="n">Read</th><th class="n">Min</th><th class="n">Pages/h</th><th><span class="sr">Actions</span></th></tr></thead><tbody>';
+    rows.slice(0,UI.logN).forEach(function(x){
+      var id=esc(x.id),other=x.book===OTHER,hasN=x.q||x.sum||x.use||x.open||x.ex||x.rv;
+      h+='<tr><td class="d">'+esc(fd(x.date,'wd'))+'</td><td><span class="tick">'+(other?'OTHR':BK[x.book].tk)+'</span>'+esc(other?(x.title||'Other reading'):BK[x.book].title)+'</td>'+
+        '<td class="n">'+((other&&!x.to)?'–':fmt(x.from)+' → '+fmt(x.to))+'</td><td class="n">'+((other&&!x.to)?'–':fmt(x.pages))+'</td><td class="n">'+fmt(x.min)+'</td><td class="n">'+((x.pages&&x.min)?Math.round(x.pages/x.min*60):'–')+'</td><td>';
+      if(readOnly)h+='';
+      else if(UI.confirm===x.id)h+='<div class="acts"><span>Delete this session?</span><button type="button" class="btn sm danger" data-act="del-yes" data-id="'+id+'" data-fk="dy-'+id+'">Delete</button><button type="button" class="btn sm" data-act="del-no" data-fk="dn-'+id+'">Keep</button></div>';
+      else h+='<div class="acts"><button type="button" class="btn sm" data-act="edit" data-id="'+id+'" data-fk="ed-'+id+'">Edit</button><button type="button" class="btn sm ghost" data-act="del" data-id="'+id+'" data-fk="dy-'+id+'">Delete</button></div>';
+      h+='</td></tr>';
+      if(hasN){
+        h+='<tr class="notes"><td></td><td colspan="6"><dl class="nt">';
+        if(x.q)h+='<dt>Question</dt><dd>'+esc(x.q)+'</dd>';
+        if(x.sum)h+='<dt>From memory</dt><dd>'+esc(x.sum)+'</dd>';
+        if(x.use)h+='<dt>Use</dt><dd>'+esc(x.use)+'</dd>';
+        if(x.open)h+='<dt>Still unclear</dt><dd>'+esc(x.open)+'</dd>';
+        if(x.ex)h+='<dt>Examples</dt><dd>'+EXLBL[x.ex]+'</dd>';
+        if(x.rv&&x.sum)h+='<dt>Review</dt><dd>'+(x.rv.step>=3||!x.rv.due?'All three reviews passed':'Next on '+esc(fd(x.rv.due,'dy'))+' ('+STEPLBL[x.rv.step]+')')+'</dd>';
+        h+='</dl></td></tr>';
+      }
+    });
+    h+='</tbody></table>';
+    if(rows.length>UI.logN)h+='<div class="morerow"><button type="button" class="btn sm" data-act="more" data-fk="more">Show 50 more</button></div>';
+  }
+  setHTML($('log-table'),h);
+}
+function chartCum(D,W){
+  var H=W<520?250:310,m={l:44,r:16,t:22,b:42},iw=W-m.l-m.r,ih=H-m.t-m.b;
+  var x0=dn(D.s0),xe=dn(D.end),nt=dn(D.t),x1=Math.max(xe,nt);
+  function X(d){return m.l+(clamp(d,x0,x1)-x0)/(x1-x0)*iw;}
+  function Y(v){return m.t+ih-(v/D.total)*ih;}
+  var s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Pages read so far against the plan line">',v,k;
+  var step=D.total>2400?1000:500;
+  for(v=0;v<=D.total;v+=step)s+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text x="'+(m.l-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+fmt(v)+'</text>';
+  for(k=0;k<=12;k++){
+    var d=dn(addMonths(D.s0,k)),x=X(d),major=k%3===0;
+    s+='<line class="axis" x1="'+x.toFixed(1)+'" x2="'+x.toFixed(1)+'" y1="'+(m.t+ih)+'" y2="'+(m.t+ih+(major?6:3))+'"/>';
+    if(major){var an=k===0?'start':(k===12&&x1===xe)?'end':'middle';s+='<text x="'+x.toFixed(1)+'" y="'+(m.t+ih+19)+'" text-anchor="'+an+'">'+esc(fd(ds(k?d-1:d),'d'))+'</text>';if(k>0)s+='<text x="'+x.toFixed(1)+'" y="'+(m.t+ih+33)+'" text-anchor="'+an+'">Gate '+(k/3)+'</text>';}
+  }
+  var cum=0,pp='M'+X(x0).toFixed(1)+','+Y(0).toFixed(1);
+  D.books.forEach(function(b){cum+=b.pages;pp+=' L'+X(dn(b.we)).toFixed(1)+','+Y(cum).toFixed(1);});
+  if(x1>xe)pp+=' L'+X(x1).toFixed(1)+','+Y(D.total).toFixed(1);
+  s+='<path class="plan" d="'+pp+'"/>';
+  var todayX=X(nt),nearEnd=nt>=x0&&(X(xe)-todayX)<118;
+  if(!nearEnd)s+='<text class="lab" x="'+(X(xe)-4).toFixed(1)+'" y="'+(Y(D.total)-7).toFixed(1)+'" text-anchor="end">Plan: '+fmt(D.total)+'</text>';
+  var ev=[],cur={},cap={},pts=[];
+  D.ses.forEach(function(x){if(x.book!==OTHER)ev.push([dn(x.date),x.book,x.to]);});
+  D.books.forEach(function(b){cap[b.id]=b.pages;if(b.done)ev.push([dn(b.done),b.id,b.pages]);});
+  ev.sort(function(a,b){return a[0]-b[0];});
+  ev.forEach(function(e){
+    if(e[0]>nt)return;
+    cur[e[1]]=Math.min(cap[e[1]],Math.max(cur[e[1]]||0,e[2]));
+    var tot=0;Object.keys(cur).forEach(function(i){tot+=cur[i];});
+    var dd=clamp(e[0],x0,x1);
+    if(pts.length&&pts[pts.length-1][0]===dd)pts[pts.length-1][1]=tot;else pts.push([dd,tot]);
+  });
+  if(nt>=x0)s+='<line class="now" x1="'+todayX.toFixed(1)+'" x2="'+todayX.toFixed(1)+'" y1="'+m.t+'" y2="'+(m.t+ih)+'"/><text x="'+clamp(todayX,m.l+18,W-m.r-18).toFixed(1)+'" y="'+(m.t-8)+'" text-anchor="middle">Today</text>';
+  if(pts.length){
+    var p='M'+X(x0).toFixed(1)+','+Y(0).toFixed(1),lastV=0;
+    pts.forEach(function(q){p+=' H'+X(q[0]).toFixed(1)+' V'+Y(q[1]).toFixed(1);lastV=q[1];});
+    var lx=X(Math.max(pts[pts.length-1][0],clamp(nt,x0,x1))),ly=Y(lastV);
+    p+=' H'+lx.toFixed(1);
+    s+='<path class="area" d="'+p+' V'+Y(0).toFixed(1)+' H'+X(x0).toFixed(1)+' Z"/><path class="act" d="'+p+'"/><circle class="dot" cx="'+lx.toFixed(1)+'" cy="'+ly.toFixed(1)+'" r="5"/>';
+    var ahead=lastV>=plannedAt(D,D.t),right=lx>W-m.r-110,tx,ty,ta;
+    if(ahead){ta=lx<m.l+110?'start':'end';tx=ta==='end'?lx-9:lx+9;ty=Math.max(m.t+10,ly-9);}
+    else{ta=right?'end':'start';tx=right?lx-9:lx+9;ty=Math.min(m.t+ih-6,ly+16);}
+    s+='<text class="lab" x="'+tx.toFixed(1)+'" y="'+ty.toFixed(1)+'" text-anchor="'+ta+'">You: '+fmt(lastV)+'</text>';
+  }
+  return s+'</svg>';
+}
+function chartWeek(D,W){
+  var H=W<520?200:230,m={l:34,r:12,t:18,b:28},iw=W-m.l-m.r,ih=H-m.t-m.b,n=12,w0=dn(D.week.w0),wk=[],i;
+  for(i=n-1;i>=0;i--)wk.push({a:w0-7*i,min:0});
+  D.ses.forEach(function(x){var k=Math.floor((dn(x.date)-wk[0].a)/7);if(k>=0&&k<n)wk[k].min+=x.min;});
+  var top=D.hoursTarget;wk.forEach(function(w){top=Math.max(top,w.min/60);});
+  var st=top>24?10:top>12?5:top>6?2:1,max=Math.ceil(top*1.12/st)*st;
+  function Y(h){return m.t+ih-(h/max)*ih;}
+  var bw=iw/n,s='<svg class="ch" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Hours read in each of the last twelve weeks">',v;
+  for(v=0;v<=max;v+=st)s+='<line class="grid" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/><text x="'+(m.l-6)+'" y="'+(Y(v)+4).toFixed(1)+'" text-anchor="end">'+v+'</text>';
+  var every=W<520?3:2;
+  wk.forEach(function(w,k){
+    var hh=w.min/60,x=m.l+k*bw+bw*0.19,y=Y(hh);
+    if(hh>0){s+='<rect class="wbar'+(k===n-1?' cur':'')+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+(bw*0.62).toFixed(1)+'" height="'+(m.t+ih-y).toFixed(1)+'" rx="1.5"/>';
+      if(W>=520||k===n-1)s+='<text class="lab" x="'+(x+bw*0.31).toFixed(1)+'" y="'+(y-5).toFixed(1)+'" text-anchor="middle">'+hrs(w.min)+'</text>';}
+    if((n-1-k)%every===0)s+='<text x="'+(x+bw*0.31).toFixed(1)+'" y="'+(m.t+ih+17)+'" text-anchor="middle">'+esc(fd(ds(w.a),'d'))+'</text>';
+  });
+  s+='<line class="tgt" x1="'+m.l+'" x2="'+(W-m.r)+'" y1="'+Y(D.hoursTarget).toFixed(1)+'" y2="'+Y(D.hoursTarget).toFixed(1)+'"/>';
+  return s+'</svg>';
+}
+function renderProgress(D){
+  var done=0;D.books.forEach(function(b){if(b.done)done++;});
+  var left=D.total-D.actual,fc='',fcSub='Log a week or two to see it';
+  if(!left){fc='Done';fcSub='all ten read';}
+  else if(D.recentPace>0){var fdate=addDays(D.t,Math.ceil(left/D.recentPace*7));fc=fd(fdate,'dy');fcSub='at '+Math.round(D.recentPace)+' pages a week'+(D.start?', plan ends '+fd(addDays(D.end,-1),'d'):'');}
+  else fc='–';
+  function kpi(l,v,sub){return '<div class="kpi"><span class="eyebrow">'+l+'</span><strong>'+v+'</strong><span class="sub">'+sub+'</span></div>';}
+  setHTML($('kpis'),
+    kpi('Pages read',fmt(D.actual),'of '+fmt(D.total)+', '+Math.round(D.actual/D.total*100)+'%')+
+    kpi('Books finished',done+' of 10',D.active?'next: '+esc(D.active.title):'the sheet is clipped')+
+    kpi('Hours logged',hrs(D.totalMin),plural(D.ses.length,'session'))+
+    kpi('Reading speed',D.speed?String(Math.round(D.speed)):'–','pages an hour')+
+    kpi('Days in a row',String(D.streak),'longest run '+D.best)+
+    kpi('Finish forecast',esc(fc),esc(fcSub)));
+  var st=planStatus(D);
+  $('cc-title').textContent=!D.active?'All '+fmt(D.total)+' pages read':(!D.start?'Set a start date to draw the plan from day one':(dn(D.t)<dn(D.s0)?'The plan line starts on '+fd(D.s0,'dy'):(st.delta===undefined?st.text:(Math.abs(st.delta)<=3?'You are on the plan line':(st.delta>0?'You are '+plural(st.delta,'page')+' ahead of the plan':'You are '+plural(-st.delta,'page')+' behind the plan')))));
+  $('cw-title').textContent=hrs(D.week.min)+' of '+D.hoursTarget+' hours read this week';
+  var box=$('c-cum'),W=clamp(Math.round(box.clientWidth)||760,300,1100);
+  setHTML(box,chartCum(D,W));
+  setHTML($('c-week'),chartWeek(D,W));
+  var h='<table class="pbooks"><thead><tr><th>№</th><th>Book</th><th>'+(D.start?'In the plan':'Month')+'</th><th class="n">Pages</th><th class="n">Reached</th><th class="n">Hours</th><th class="n">Sessions</th><th class="n">Pages/h</th><th>Finished</th><th>Against the plan</th></tr></thead><tbody>';
+  D.books.forEach(function(b){
+    var vs='–';
+    if(b.done&&D.start){var diff=dn(b.we)-1-dn(b.done);vs=diff>0?plural(diff,'day')+' early':diff<0?plural(-diff,'day')+' late':'on the day';}
+    else if(!b.done&&D.start&&dn(D.t)>=dn(b.we))vs=plural(dn(D.t)-dn(b.we)+1,'day')+' past its month';
+    else if(!b.done&&b.cur)vs='in progress';
+    h+='<tr><td class="d">'+pad(b.n)+'</td><td><span class="tick">'+b.tk+'</span>'+esc(b.title)+'</td><td class="d">'+esc(D.start?fd(b.ws,'d')+' – '+fd(addDays(b.we,-1),'d'):'M'+mlab(b))+'</td><td class="n">'+fmt(b.pages)+'</td><td class="n">'+fmt(b.cur)+'</td><td class="n">'+(b.min?hrs(b.min):'–')+'</td><td class="n">'+b.list.length+'</td><td class="n">'+(b.speed?Math.round(b.speed):'–')+'</td><td class="d">'+(b.done?esc(fd(b.done,'dy')):'–')+'</td><td>'+vs+'</td></tr>';
+  });
+  setHTML($('p-books'),h+'</tbody></table>');
+}
+function renderExports(){
+  $('x-csv').textContent=dl?'Download CSV':'Copy as CSV';
+  $('x-json').textContent=dl?'Download backup':'Copy backup';
+}
+
+/* ---------------- the session form ---------------- */
+function exVal(){var r=document.querySelector('input[name="f-ex"]:checked');return r?r.value:'';}
+function setEx(v){['redid','skipped','none'].forEach(function(k){var r=$('f-ex-'+k);r.checked=(k===v);r.dataset.on=(k===v)?'1':'';});}
+function formRaw(){return {book:$('f-book').value,title:$('f-title').value,date:$('f-date').value,from:$('f-from').value,to:$('f-to').value,min:$('f-min').value,ex:exVal(),q:$('f-q').value,sum:$('f-sum').value,use:$('f-use').value,open:$('f-open').value};}
+function formFill(r){
+  if(!r||typeof r!=='object')return;
+  if(r.book===OTHER||BK[r.book])$('f-book').value=r.book;
+  $('f-title').value=str(r.title,120);if(isDate(r.date))$('f-date').value=r.date;
+  $('f-from').value=str(String(r.from==null?'':r.from),6);$('f-to').value=str(String(r.to==null?'':r.to),6);$('f-min').value=str(String(r.min==null?'':r.min),5);
+  setEx(EXLBL[r.ex]?r.ex:'');
+  $('f-q').value=str(r.q,600);$('f-sum').value=str(r.sum,1500);$('f-use').value=str(r.use,800);$('f-open').value=str(r.open,800);
+}
+function formReset(){
+  UI.edit='';UI.touched={book:false,from:false,date:false};UI.timer={t0:0};
+  ['f-title','f-from','f-to','f-min','f-q','f-sum','f-use','f-open'].forEach(function(i){$(i).value='';});
+  setEx('');showErr('');LS.del(K_DRAFT);tick();
+}
+function showErr(msg){var e=$('f-err');e.textContent=msg||'';e.hidden=!msg;}
+var draftT=0;
+function draftSoon(){clearTimeout(draftT);draftT=setTimeout(function(){LS.set(K_DRAFT,{d:formRaw(),tch:UI.touched,e:UI.edit,tm:UI.timer});},400);}
+function syncForm(D){
+  var f=$('form');f.hidden=readOnly;if(readOnly)return;
+  var a=document.activeElement,sel=$('f-book');
+  if(!UI.edit&&!UI.touched.book&&a!==sel){var want=D.active?D.active.id:OTHER;if(sel.value!==want)sel.value=want;}
+  var bid=sel.value,other=bid===OTHER,b=null;
+  D.books.forEach(function(x){if(x.id===bid)b=x;});
+  $('w-title').hidden=!other;
+  if(!UI.edit){
+    if(!UI.touched.from&&a!==$('f-from')){var v=b?String(b.cur):'';if($('f-from').value!==v)$('f-from').value=v;}
+    if(!UI.touched.date&&a!==$('f-date')){if($('f-date').value!==D.t)$('f-date').value=D.t;}
+  }
+  $('f-date').max=D.t;
+  var hint;
+  if(b){hint=b.done?'You finished this book. You can still log pages you re-read.':'Your last stop was p. '+fmt(b.cur)+' of '+fmt(b.pages)+'.';if(D.active&&D.active.id===b.id&&D.G.leftWeek>0)hint+=' This week’s target is p. '+fmt(D.G.target)+'.';}
+  else hint='Pages are optional for other reading. The minutes still count toward your week.';
+  $('f-pagehint').textContent=hint;
+  var ed=UI.edit&&S.sessions[UI.edit];
+  $('form-title').textContent=UI.edit?'Edit the session of '+(ed&&isDate(ed.date)?fd(ed.date,'d'):'this day'):'Log a session';
+  $('f-save').textContent=UI.edit?'Save changes':'Save session';
+  $('f-cancel').hidden=!UI.edit;
+}
+function saveSession(){
+  if(readOnly)return;
+  var f=formRaw(),t=todayStr(),D=lastD||derive(t),other=f.book===OTHER,b=null;
+  D.books.forEach(function(x){if(x.id===f.book)b=x;});
+  if(!other&&!b)return showErr('Choose a book.');
+  var date=((UI.touched.date||UI.edit)&&isDate(f.date))?f.date:t;
+  if(date>t)return showErr('That date is in the future. Choose today or an earlier day.');
+  var from=0,to=0,title=f.title.trim();
+  if(other){
+    if(!title)return showErr('Give the reading a title, such as the paper’s name.');
+    if(f.to!==''||f.from!==''){from=Math.max(0,int(f.from));to=Math.max(0,int(f.to));if(to<from)return showErr('The page you stopped at ('+to+') is before the page you started from ('+from+').');}
+  }else{
+    if(f.to==='')return showErr('Enter the page you stopped at.');
+    to=int(f.to);from=f.from===''?b.cur:int(f.from);
+    if(from<0||to<0)return showErr('Page numbers cannot be negative.');
+    if(to<from)return showErr('The page you stopped at ('+to+') is before the page you started from ('+from+').');
+    if(to>b.pages)return showErr('Page '+fmt(to)+' is past the last page of your copy ('+fmt(b.pages)+'). If your copy is longer, change its page count under Plan.');
+  }
+  var min=int(f.min);
+  if(f.min===''||min<1||min>1440)return showErr('Enter how many minutes you read, from 1 to 1,440.');
+  var old=UI.edit?S.sessions[UI.edit]:null;
+  var s={date:date,book:f.book,from:from,to:to,min:min,ex:f.ex,q:f.q.trim().slice(0,600),sum:f.sum.trim().slice(0,1500),use:f.use.trim().slice(0,800),open:f.open.trim().slice(0,800),at:(old&&typeof old.at==='string'&&old.at)?old.at:new Date().toISOString()};
+  if(other)s.title=title.slice(0,120);
+  if(s.sum){var orv=old&&old.rv&&typeof old.rv==='object'?old.rv:null;s.rv=orv?{step:clamp(int(orv.step),0,3),due:isDate(orv.due)?orv.due:''}:{step:0,due:addDays(date,1)};}
+  var id=UI.edit&&IDRE.test(UI.edit)?UI.edit:'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  var wasEdit=!!UI.edit,finished=!other&&!b.done&&to>=b.pages;
+  formReset();
+  if(!write({t:'set',path:'sessions/'+id,d:s}))return;
+  if(finished){write({t:'patch',path:'books/'+b.id,d:{done:date}});toast('Coupon clipped. You finished '+b.title+'.');}
+  else toast(wasEdit?'Changes saved.':'Saved: '+(other?s.title:b.tk+' pp. '+fmt(from)+'–'+fmt(to))+', '+min+' min.');
+}
+function editSession(id){
+  var raw=S.sessions[id],x=raw?normS(id,raw):null;if(!x||readOnly)return;
+  UI.edit=id;UI.touched={book:true,from:true,date:true};UI.timer={t0:0};
+  formFill({book:x.book,title:x.title,date:x.date,from:(x.book===OTHER&&!x.to)?'':x.from,to:(x.book===OTHER&&!x.to)?'':x.to,min:x.min,ex:x.ex,q:x.q,sum:x.sum,use:x.use,open:x.open});
+  showErr('');tick();draftSoon();
+  go('today',function(){$('form').scrollIntoView({block:'start'});try{$('f-to').focus({preventScroll:true});}catch(e){}});
+}
+function review(id,ok){
+  var s=null;(lastD?lastD.ses:[]).forEach(function(x){if(x.id===id)s=x;});
+  if(!s||!s.rv||!IDRE.test(id))return;
+  var t=todayStr(),step,due;
+  if(ok){step=s.rv.step+1;due=step<3?addDays(t,STEPS[step]):'';}else{step=0;due=addDays(t,1);}
+  delete UI.shown[id];
+  if(!write({t:'patch',path:'sessions/'+id,d:{rv:{step:step,due:due}},nc:true}))return;
+  toast(ok?(step<3?'Good. It comes back in '+STEPS[step]+' days.':'Good. That note has passed all three reviews.'):(s.to>0?'Re-read pp. '+fmt(s.from)+'–'+fmt(s.to)+'. ':'Re-read it. ')+'It comes back tomorrow.');
+}
+var tickT=0;
+function tick(){
+  var run=UI.timer&&UI.timer.t0>0,el=$('tm-clock'),sec=run?Math.max(0,Math.floor((Date.now()-UI.timer.t0)/1000)):0;
+  var txt=sec>=3600?Math.floor(sec/3600)+':'+pad(Math.floor(sec%3600/60))+':'+pad(sec%60):pad(Math.floor(sec/60))+':'+pad(sec%60);
+  if(el.textContent!==txt)el.textContent=txt;
+  $('tm-btn').textContent=run?'Stop and add minutes':'Start timer';
+  $('tm-hint').textContent=run?'Running since you pressed Start.':'Stopping it adds the minutes below.';
+  clearInterval(tickT);if(run)tickT=setInterval(tick,1000);
+}
+
+/* ---------------- exports ---------------- */
+function csvCell(v,text){var s=String(v==null?'':v);if(text&&/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;}
+function makeCSV(D){
+  var out=['date,book,title,from_page,to_page,pages,minutes,examples,question,from_memory,use,unclear'];
+  D.ses.forEach(function(x){var o=x.book===OTHER;out.push([x.date,o?'OTHER':BK[x.book].tk,csvCell(o?x.title:BK[x.book].title,true),x.from,x.to,x.pages,x.min,x.ex,csvCell(x.q,true),csvCell(x.sum,true),csvCell(x.use,true),csvCell(x.open,true)].join(','));});
+  return out.join('\r\n')+'\r\n';
+}
+function deliver(name,data){
+  function copy(){try{navigator.clipboard.writeText(data).then(function(){toast('Copied. Paste it into a file or a spreadsheet.');},function(){toast('Copying was blocked in this view.');});}catch(e){toast('Copying was blocked in this view.');}}
+  if(!dl)return copy();
+  try{dl.save({filename:name,data:data}).then(function(){toast('File saved.');},function(e){if(e&&e.code==='declined')return;toast('The file could not be saved here.');});}catch(e){toast('The file could not be saved here.');}
+}
+
+/* ---------------- actions and events ---------------- */
+var toastT=0;
+function toast(msg){var el=$('toast');el.textContent=msg;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){el.hidden=true;},4200);}
+var VIEWS=['today','plan','log','progress'];
+function hashView(){var h=(location.hash||'').replace('#','');return VIEWS.indexOf(h)>=0?h:'';}
+function setView(v,keepScroll){
+  if(VIEWS.indexOf(v)<0)v='today';
+  var changed=UI.view!==v;UI.view=v;
+  VIEWS.forEach(function(k){$('v-'+k).hidden=(k!==v);});
+  var links=document.querySelectorAll('.tabs a');
+  for(var i=0;i<links.length;i++){if(links[i].getAttribute('data-view')===v)links[i].setAttribute('aria-current','page');else links[i].removeAttribute('aria-current');}
+  if(changed&&!keepScroll){try{window.scrollTo(0,0);}catch(e){}}
+  render();
+}
+function go(v,after){UI.after=after||null;if(hashView()!==v){try{location.hash=v;}catch(e){}}setView(v,!!after);}
+function act(name,id){
+  var t=todayStr();
+  switch(name){
+    case 'go':go(id);break;
+    case 'set-start':{var q=$('q-start'),v=q?q.value:'';if(isDate(v)){if(write({t:'patch',path:'meta/settings',d:{start:v}}))toast('Your plan starts on '+fd(v,'dy')+'.');}else toast('Choose a start date first.');break;}
+    case 'open-book':if(BK[id]){UI.open[id]=true;go('plan',function(){var s=$('slot-'+id);if(s){s.scrollIntoView({block:'start'});var sm=s.querySelector('summary');if(sm){try{sm.focus({preventScroll:true});}catch(e){}}}});}break;
+    case 'focus-form':$('form').scrollIntoView({block:'start'});try{$('f-to').focus({preventScroll:true});}catch(e){}break;
+    case 'log-book':if(BK[id]){if(UI.edit)formReset();$('f-book').value=id;UI.touched.book=true;UI.touched.from=false;go('today',function(){$('form').scrollIntoView({block:'start'});try{$('f-to').focus({preventScroll:true});}catch(e){}});}break;
+    case 'see-notes':if(BK[id]){UI.filter={book:id,notes:false,q:''};UI.logN=50;$('l-book').value=id;$('l-q').value='';$('l-notes').checked=false;go('log');}break;
+    case 'finish':if(BK[id]&&write({t:'patch',path:'books/'+id,d:{done:t}}))toast('Coupon clipped. You finished '+BK[id].title+'.');break;
+    case 'reopen':if(BK[id])write({t:'patch',path:'books/'+id,d:{done:''}});break;
+    case 'rv-show':UI.shown[id]=true;render();break;
+    case 'rv-ok':review(id,true);break;
+    case 'rv-again':review(id,false);break;
+    case 'rv-all':UI.rvAll=!UI.rvAll;render();break;
+    case 'edit':editSession(id);break;
+    case 'del':UI.confirm=id;render();break;
+    case 'del-no':UI.confirm='';render();break;
+    case 'del-yes':UI.confirm='';if(IDRE.test(id)&&write({t:'del',path:'sessions/'+id})){if(UI.edit===id)formReset();toast('Session deleted.');}break;
+    case 'more':UI.logN+=50;render();break;
+  }
+}
+var noteT={},qT=0;
+function flushNote(el){
+  var id=el.dataset.book;clearTimeout(noteT[id]);if(!BK[id]||readOnly)return;
+  var v=el.value.slice(0,4000),cur=(S.books[id]&&typeof S.books[id].note==='string')?S.books[id].note:'';
+  if(v!==cur)write({t:'patch',path:'books/'+id,d:{note:v}});
+}
+function wire(){
+  document.addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('[data-act]'):null;if(!b)return;
+    act(b.getAttribute('data-act'),b.getAttribute('data-id')||'');
+  });
+  document.addEventListener('change',function(e){
+    var el=e.target,c=el.classList,n;
+    if(c.contains('ck')){if(BK[el.dataset.book]){var d={checks:{}};d.checks['c'+int(el.dataset.i)]=!!el.checked;write({t:'patch',path:'books/'+el.dataset.book,d:d});}}
+    else if(c.contains('gk')){if(/^(g[1-4]_[01]|b([1-9]|1[0-3]))$/.test(el.dataset.k)){var g={};g[el.dataset.k]=!!el.checked;write({t:'patch',path:'meta/checks',d:g});}}
+    else if(c.contains('bkpages')){n=int(el.value);if(BK[el.dataset.book]&&n>=20&&n<=5000)write({t:'patch',path:'books/'+el.dataset.book,d:{pages:n}});else toast('Enter a page count from 20 to 5,000.');}
+    else if(c.contains('bknote'))flushNote(el);
+    else if(el.id==='s-start'){if(isDate(el.value)||el.value==='')write({t:'patch',path:'meta/settings',d:{start:el.value}});}
+    else if(el.id==='s-hours'){n=int(el.value);if(n>=1&&n<=80)write({t:'patch',path:'meta/settings',d:{hours:n}});else toast('Enter a number of hours from 1 to 80.');}
+    else if(el.id==='l-book'){UI.filter.book=el.value;UI.logN=50;render();}
+    else if(el.id==='l-notes'){UI.filter.notes=!!el.checked;UI.logN=50;render();}
+    else if(el.id==='f-book'){UI.touched.book=true;UI.touched.from=false;showErr('');draftSoon();render();}
+  });
+  document.addEventListener('input',function(e){
+    var el=e.target;
+    if(el.classList.contains('bknote')){var id=el.dataset.book;clearTimeout(noteT[id]);noteT[id]=setTimeout(function(){flushNote(el);},900);}
+    else if(el.id==='l-q'){clearTimeout(qT);qT=setTimeout(function(){UI.filter.q=el.value.trim();UI.logN=50;render();},200);}
+    else if(el.form&&el.form.id==='form'){if(el.id==='f-from')UI.touched.from=true;if(el.id==='f-date')UI.touched.date=true;showErr('');draftSoon();}
+  });
+  document.addEventListener('focusout',function(){setTimeout(function(){if(anyDirty)render();},350);});
+  document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.classList&&d.classList.contains('bk')){var id=d.getAttribute('data-book');if(d.open)UI.open[id]=true;else delete UI.open[id];}},true);
+  $('form').addEventListener('submit',function(e){e.preventDefault();saveSession();});
+  $('form').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.tagName==='TEXTAREA'){e.preventDefault();saveSession();}});
+  $('f-clear').addEventListener('click',function(){formReset();render();});
+  $('f-cancel').addEventListener('click',function(){formReset();render();});
+  $('tm-btn').addEventListener('click',function(){
+    if(UI.timer.t0>0){var mins=clamp(Math.max(1,Math.round((Date.now()-UI.timer.t0)/60000)),1,1440);$('f-min').value=String(clamp(int($('f-min').value)+mins,1,1440));UI.timer={t0:0};}
+    else UI.timer={t0:Date.now()};
+    tick();draftSoon();
+  });
+  var radios=document.querySelectorAll('input[name="f-ex"]');
+  for(var i=0;i<radios.length;i++)(function(r){r.addEventListener('click',function(){if(r.dataset.on==='1'){r.checked=false;r.dataset.on='';}else{for(var j=0;j<radios.length;j++)radios[j].dataset.on='';r.dataset.on='1';}draftSoon();});})(radios[i]);
+  $('x-csv').addEventListener('click',function(){deliver('reading-log.csv',makeCSV(lastD||derive(todayStr())));});
+  $('x-json').addEventListener('click',function(){deliver('reading-desk-backup.json',JSON.stringify({exported:new Date().toISOString(),settings:(S.meta&&S.meta.settings)||{},checks:(S.meta&&S.meta.checks)||{},books:S.books,sessions:S.sessions},null,1));});
+  window.addEventListener('hashchange',function(){var v=hashView();if(v&&v!==UI.view)setView(v);});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden){render();flush();}});
+  setInterval(function(){if(lastD&&lastD.t!==todayStr())render();},60000);
+  if(self.ResizeObserver){var lastW=0;new ResizeObserver(function(){var w=$('c-cum').clientWidth;if(UI.view==='progress'&&w&&Math.abs(w-lastW)>8){lastW=w;render();}}).observe($('c-cum'));}
+}
+function start(data){
+  data=(data&&typeof data==='object')?data:{};
+  var h='';BOOKS.forEach(function(b){h+='<option value="'+b.id+'">'+pad(b.n)+' · '+esc(b.title)+'</option>';});
+  $('f-book').innerHTML=h+'<option value="'+OTHER+'">Other reading (paper, chapter, post)</option>';
+  $('l-book').innerHTML='<option value="">All reading</option>'+h+'<option value="'+OTHER+'">Other reading</option>';
+  var dr=(data.d&&typeof data.d==='object')?data:LS.get(K_DRAFT);
+  if(dr&&typeof dr==='object'&&dr.d){
+    formFill(dr.d);
+    if(dr.tch&&typeof dr.tch==='object')UI.touched={book:!!dr.tch.book,from:!!dr.tch.from,date:!!dr.tch.date};
+    if(typeof dr.e==='string'&&IDRE.test(dr.e))UI.edit=dr.e;
+    if(dr.tm&&int(dr.tm.t0)>0&&Date.now()-int(dr.tm.t0)<DAY)UI.timer={t0:int(dr.tm.t0)};
+  }
+  if(Array.isArray(data.o))data.o.forEach(function(k){if(BK[k])UI.open[k]=true;});
+  if(data.lf&&typeof data.lf==='object'){UI.filter={book:(BK[data.lf.book]||data.lf.book===OTHER)?data.lf.book:'',notes:!!data.lf.notes,q:str(data.lf.q,80)};$('l-book').value=UI.filter.book;$('l-notes').checked=UI.filter.notes;$('l-q').value=UI.filter.q;}
+  wire();rebuild();tick();
+  setView(hashView()||(VIEWS.indexOf(data.v)>=0?data.v:'today'),true);
+  doRender();
+  connect();
+  var hot=self.claude&&self.claude.hot;
+  if(hot&&typeof hot.snapshot==='function'){try{hot.snapshot(function(){return {v:UI.view,d:formRaw(),tch:UI.touched,e:UI.edit,tm:UI.timer,o:Object.keys(UI.open),lf:UI.filter};});}catch(e){}}
+}
+/* for automated checks only: nothing sets this flag in normal use */
+if(self.__MRD_TEST__)self.__mrd={dn:dn,ds:ds,addMonths:addMonths,addDays:addDays,weekStart:weekStart,isDate:isDate,derive:derive,guide:guide,planStatus:planStatus,plannedAt:plannedAt,makeCSV:makeCSV,state:function(){return {S:S,outbox:outbox,dbState:dbState,readOnly:readOnly,ready:ready};},setS:function(x){base=x;outbox=[];rebuild();}};
+var hot0=self.claude&&self.claude.hot;
+if(hot0&&typeof hot0.ready==='function')hot0.ready(start);else start((hot0&&hot0.data)||{});
+})();
+</script>
+</body>
+</html>
